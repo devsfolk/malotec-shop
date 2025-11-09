@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useReducer, useEffect, type ReactNode } from "react";
@@ -103,8 +104,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(cartReducer, {items: []});
 
   useEffect(() => {
-    dispatch({ type: 'SET_CART', payload: getInitialState().items })
-  }, [])
+    if (typeof window !== 'undefined') {
+      const initialState = getInitialState();
+      dispatch({ type: 'SET_CART', payload: initialState.items });
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
