@@ -12,6 +12,7 @@ import { useCart } from "@/hooks/use-cart";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -21,7 +22,7 @@ const formSchema = z.object({
 });
 
 export function CheckoutForm() {
-  const { state, totalPrice, clearCart } = useCart();
+  const { state, totalPrice, clearCart, itemCount } = useCart();
   const { toast } = useToast();
   const router = useRouter();
 
@@ -34,6 +35,12 @@ export function CheckoutForm() {
       deliveryNote: "",
     },
   });
+
+  useEffect(() => {
+    if (itemCount === 0) {
+      router.push('/');
+    }
+  }, [itemCount, router]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const whatsAppNumber = "923444850161";
@@ -66,8 +73,7 @@ export function CheckoutForm() {
     window.location.href = whatsappUrl;
   }
   
-  if (state.items.length === 0) {
-      router.push('/');
+  if (itemCount === 0) {
       return null;
   }
 

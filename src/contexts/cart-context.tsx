@@ -104,15 +104,15 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(cartReducer, {items: []});
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const initialState = getInitialState();
-      dispatch({ type: 'SET_CART', payload: initialState.items });
-    }
+    const initialState = getInitialState();
+    dispatch({ type: 'SET_CART', payload: initialState.items });
   }, []);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (state.items.length > 0) {
         localStorage.setItem('malotec-cart', JSON.stringify(state.items));
+    } else if (localStorage.getItem('malotec-cart')) {
+        localStorage.removeItem('malotec-cart');
     }
   }, [state.items]);
 
