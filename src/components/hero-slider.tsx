@@ -1,7 +1,6 @@
 "use client";
 
 import { Bike, HandCoins } from "lucide-react";
-import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -10,7 +9,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { getImage } from "@/lib/mock-data";
 
 export function HeroSlider() {
   const slides = [
@@ -36,19 +34,11 @@ export function HeroSlider() {
       >
         <CarouselContent>
           {slides.map((slide) => {
-            const imageData = getImage(slide.id);
             return (
               <CarouselItem key={slide.id}>
-                <Card className="overflow-hidden bg-transparent border-0 shadow-none">
+                <Card className="overflow-hidden bg-secondary border-0 shadow-none">
                   <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
-                    <Image
-                      src={imageData.imageUrl}
-                      alt={imageData.description}
-                      fill
-                      className="object-cover brightness-50"
-                      data-ai-hint={imageData.imageHint}
-                    />
-                    <div className="relative z-10 flex flex-col items-center gap-4 text-center text-primary-foreground p-4">
+                    <div className="relative z-10 flex flex-col items-center gap-4 text-center text-secondary-foreground p-4">
                       {slide.icon}
                       <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
                         {slide.text}

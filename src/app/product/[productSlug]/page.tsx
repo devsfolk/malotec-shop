@@ -4,6 +4,7 @@ import { getProductBySlug, getImage } from "@/lib/mock-data";
 import { Card, CardContent } from "@/components/ui/card";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { Badge } from "@/components/ui/badge";
+import { BackButton } from "@/components/back-button";
 
 type ProductPageProps = {
   params: {
@@ -22,6 +23,7 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="container mx-auto max-w-4xl py-8 md:py-12">
+      <BackButton />
       <div className="grid md:grid-cols-2 gap-6 md:gap-12">
         <div className="aspect-square">
           <Card className="overflow-hidden">
