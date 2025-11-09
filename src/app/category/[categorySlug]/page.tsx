@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getCategoryBySlug, getCategories, getProductsByCategory } from "@/lib/mock-data";
+import { getCategoryBySlug, getCategories, getProductsByCategory, categories as allMockCategories } from "@/lib/mock-data";
 import { CategorySelector } from "@/components/category-selector";
 import { ProductGrid } from "@/components/product-grid";
 import { BackButton } from "@/components/back-button";
@@ -45,9 +45,8 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 }
 
 // Optional: Pre-render pages for better performance
-// export async function generateStaticParams() {
-//   const allCategories = require('@/lib/mock-data').categories;
-//   return allCategories.map((cat: any) => ({
-//     categorySlug: cat.slug,
-//   }));
-// }
+export async function generateStaticParams() {
+  return allMockCategories.map((cat: any) => ({
+    categorySlug: cat.slug,
+  }));
+}

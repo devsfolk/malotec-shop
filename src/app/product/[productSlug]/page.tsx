@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { getProductBySlug, getImage } from "@/lib/mock-data";
+import { getProductBySlug, getImage, products as allMockProducts } from "@/lib/mock-data";
 import { Card, CardContent } from "@/components/ui/card";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { Badge } from "@/components/ui/badge";
@@ -65,9 +65,8 @@ export default function ProductPage({ params }: ProductPageProps) {
 }
 
 // Optional: Pre-render pages for better performance
-// export async function generateStaticParams() {
-//   const allProducts = require('@/lib/mock-data').products;
-//   return allProducts.map((prod: any) => ({
-//     productSlug: prod.slug,
-//   }));
-// }
+export async function generateStaticParams() {
+  return allMockProducts.map((prod: any) => ({
+    productSlug: prod.slug,
+  }));
+}
