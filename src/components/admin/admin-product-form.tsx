@@ -13,6 +13,7 @@ import { saveProduct } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { ImageUploader } from "./image-uploader";
 import { useRouter } from "next/navigation";
+import { DashboardBackButton } from "./dashboard-back-button";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -78,6 +79,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
 
 
     return (
+        <>
         <Card>
             <CardHeader>
                 <CardTitle>{pageTitle}</CardTitle>
@@ -153,7 +155,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                                         <FormControl>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="Select a category" />
-                                            </Trigger>
+                                            </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             {categories.map((category) => (
@@ -174,5 +176,6 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                 </Form>
             </CardContent>
         </Card>
+        </>
     );
 }
