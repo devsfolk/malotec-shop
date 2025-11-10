@@ -11,10 +11,12 @@ import type { Category } from "@/lib/types";
 import { saveCategory } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { BackButton } from "../back-button";
+import { placeholderImages } from "@/lib/placeholder-images.json";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   parentId: z.string().optional(),
+  imageId: z.string().min(1, "Image is required."),
 });
 
 type AdminCategoryFormProps = {
@@ -30,6 +32,7 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
         defaultValues: {
           name: category?.name || "",
           parentId: category?.parentId || undefined,
+          imageId: category?.imageId || "",
         },
     });
 
@@ -106,9 +109,33 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                                 </FormItem>
                             )}
                         />
+                         <FormField
+                            control={form.control}
+                            name="imageId"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Image</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
+                                        <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select an image" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {placeholderImages.map((image) => (
+                                                <SelectItem key={image.id} value={image.id}>
+                                                    {image.description}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
                         <Button type="submit" disabled={isSubmitting}>
                             {isSubmitting ? "Saving..." : buttonText}
-                        Button>
+                        </Button>
                     </form>
                 </Form>
             </CardContent>

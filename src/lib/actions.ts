@@ -44,11 +44,12 @@ export async function saveProduct(formData: FormData) {
     const description = formData.get('description') as string;
     const price = Number(formData.get('price'));
     const categoryId = formData.get('categoryId') as string;
+    const imageId = formData.get('imageId') as string;
 
     if (id) { // Update existing product
         const index = products.findIndex(p => p.id === id);
         if (index !== -1) {
-            products[index] = { ...products[index], name, description, price, categoryId, slug: slugify(name) };
+            products[index] = { ...products[index], name, description, price, categoryId, imageId, slug: slugify(name) };
         }
     } else { // Add new product
         const newProduct: Product = {
@@ -57,7 +58,7 @@ export async function saveProduct(formData: FormData) {
             slug: slugify(name),
             description,
             price,
-            imageId: 'prod-iphone-15', // Default image for new products
+            imageId: imageId || 'prod-iphone-15', // Default image for new products
             categoryId,
         };
         products.push(newProduct);
@@ -80,18 +81,19 @@ export async function saveCategory(formData: FormData) {
     const id = formData.get('id') as string;
     const name = formData.get('name') as string;
     const parentId = (formData.get('parentId') as string) || null;
+    const imageId = formData.get('imageId') as string;
 
     if (id) { // Update existing category
         const index = categories.findIndex(c => c.id === id);
         if (index !== -1) {
-            categories[index] = { ...categories[index], name, parentId, slug: slugify(name) };
+            categories[index] = { ...categories[index], name, parentId, slug: slugify(name), imageId };
         }
     } else { // Add new category
         const newCategory: Category = {
             id: `${Date.now()}`,
             name,
             slug: slugify(name),
-            imageId: 'cat-mobiles', // Default image
+            imageId: imageId || 'cat-mobiles', // Default image
             parentId,
         };
         categories.push(newCategory);

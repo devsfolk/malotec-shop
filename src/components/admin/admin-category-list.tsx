@@ -49,7 +49,7 @@ export function AdminCategoryList({ categories }: AdminCategoryListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="hidden w-[100px] sm:table-cell">
+          <TableHead className="w-[64px] sm:w-[100px]">
             <span className="sr-only">Image</span>
           </TableHead>
           <TableHead>Name</TableHead>
@@ -65,7 +65,7 @@ export function AdminCategoryList({ categories }: AdminCategoryListProps) {
             const parent = category.parentId ? categories.find(c => c.id === category.parentId) : null;
             return (
                 <TableRow key={category.id}>
-                    <TableCell className="hidden sm:table-cell">
+                    <TableCell>
                        {imageData && <Image
                             alt={category.name}
                             className="aspect-square rounded-md object-cover"

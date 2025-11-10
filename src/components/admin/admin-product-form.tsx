@@ -13,12 +13,14 @@ import { saveProduct } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { BackButton } from "../back-button";
+import { placeholderImages } from "@/lib/placeholder-images.json";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   description: z.string().min(10, "Description must be at least 10 characters."),
   price: z.coerce.number().min(1, "Price is required."),
   categoryId: z.string().min(1, "Category is required."),
+  imageId: z.string().min(1, "Image is required."),
 });
 
 type AdminProductFormProps = {
@@ -37,6 +39,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
           description: product?.description || "",
           price: product?.price || 0,
           categoryId: product?.categoryId || "",
+          imageId: product?.imageId || "",
         },
     });
 
@@ -128,6 +131,30 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                                             {categories.map((category) => (
                                                 <SelectItem key={category.id} value={category.id}>
                                                     {category.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="imageId"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Image</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
+                                        <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Select an image" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {placeholderImages.map((image) => (
+                                                <SelectItem key={image.id} value={image.id}>
+                                                    {image.description}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>

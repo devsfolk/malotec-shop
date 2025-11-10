@@ -50,7 +50,7 @@ export function AdminProductList({ products }: AdminProductListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="hidden w-[100px] sm:table-cell">
+          <TableHead className="w-[64px] sm:w-[100px]">
             <span className="sr-only">Image</span>
           </TableHead>
           <TableHead>Name</TableHead>
@@ -65,7 +65,7 @@ export function AdminProductList({ products }: AdminProductListProps) {
             const imageData = getImage(product.imageId);
             return (
                 <TableRow key={product.id}>
-                    <TableCell className="hidden sm:table-cell">
+                    <TableCell>
                         {imageData && <Image
                             alt={product.name}
                             className="aspect-square rounded-md object-cover"
