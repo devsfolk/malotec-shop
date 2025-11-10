@@ -7,6 +7,9 @@ import type { Product } from "@/lib/types";
 import {
   Dialog,
   DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 
 type ProductDetailModalProps = {
@@ -21,8 +24,8 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-3xl p-0">
-        <div className="grid md:grid-cols-2 gap-6 items-center">
-            <div className="aspect-square relative bg-muted rounded-l-lg overflow-hidden">
+        <div className="grid md:grid-cols-2 gap-6 items-start">
+            <div className="aspect-square relative bg-muted rounded-tl-lg rounded-bl-lg overflow-hidden">
                 {product.imageUrl && (
                     <Image
                     src={product.imageUrl}
@@ -35,20 +38,22 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
                 )}
             </div>
             <div className="flex flex-col justify-center space-y-6 p-6">
-            <div>
-                <h1 className="text-2xl md:text-3xl font-bold font-headline">{product.name}</h1>
-                <p className="text-muted-foreground mt-2 text-sm">{product.description}</p>
-            </div>
-            <div className="space-y-4">
-                <p className="text-4xl font-bold text-primary">
-                    Rs {product.price.toLocaleString()}
-                </p>
-                <AddToCartButton product={product} size="lg" />
-            </div>
-            <div className="flex items-center gap-2">
-                <Badge variant="outline">In Stock</Badge>
-                <Badge variant="outline">Cash on Delivery</Badge>
-            </div>
+                <DialogHeader>
+                    <DialogTitle className="text-2xl md:text-3xl font-bold font-headline">{product.name}</DialogTitle>
+                    <DialogDescription className="text-muted-foreground pt-2 text-sm">
+                        {product.description}
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4">
+                    <p className="text-4xl font-bold text-primary">
+                        Rs {product.price.toLocaleString()}
+                    </p>
+                    <AddToCartButton product={product} size="lg" />
+                </div>
+                <div className="flex items-center gap-2">
+                    <Badge variant="outline">In Stock</Badge>
+                    <Badge variant="outline">Cash on Delivery</Badge>
+                </div>
             </div>
         </div>
       </DialogContent>
