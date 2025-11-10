@@ -7,8 +7,6 @@ import type { Product } from "@/lib/types";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
 } from "@/components/ui/dialog";
 
 type ProductDetailModalProps = {
@@ -22,12 +20,9 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-3xl">
-        <DialogHeader>
-          <DialogTitle className="sr-only">{product.name}</DialogTitle>
-        </DialogHeader>
-        <div className="grid md:grid-cols-2 gap-6 md:gap-12">
-            <div className="aspect-square relative bg-muted rounded-lg">
+      <DialogContent className="sm:max-w-3xl p-0">
+        <div className="grid md:grid-cols-2 gap-6 items-center">
+            <div className="aspect-square relative bg-muted rounded-l-lg overflow-hidden">
                 {product.imageUrl && (
                     <Image
                     src={product.imageUrl}
@@ -39,7 +34,7 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
                     />
                 )}
             </div>
-            <div className="flex flex-col justify-center space-y-6">
+            <div className="flex flex-col justify-center space-y-6 p-6">
             <div>
                 <h1 className="text-2xl md:text-3xl font-bold font-headline">{product.name}</h1>
                 <p className="text-muted-foreground mt-2 text-sm">{product.description}</p>

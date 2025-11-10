@@ -7,8 +7,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +26,7 @@ export function CategorySelector({
   const isInteractive = !!onSelectCategory;
 
   const renderCategoryCard = (category: Category) => (
-    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+    <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg group-hover:-translate-y-1">
       <CardContent className="p-0">
         <div className="aspect-square relative">
           {category.imageUrl && (
@@ -38,11 +36,12 @@ export function CategorySelector({
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-105"
               data-ai-hint={category.imageHint}
+              sizes="20vw"
             />
           )}
         </div>
         <div className="p-2 text-center">
-          <h3 className="text-xs font-semibold">{category.name}</h3>
+          <h3 className="text-xs font-semibold truncate">{category.name}</h3>
         </div>
       </CardContent>
     </Card>
@@ -71,20 +70,20 @@ export function CategorySelector({
             align: "start",
             dragFree: true,
           }}
-          className="w-full -ml-4"
+          className="w-full -ml-2"
         >
-          <CarouselContent className="pl-4">
+          <CarouselContent className="pl-2 -ml-2">
             {categories.map((category) => (
               <CarouselItem
                 key={category.id}
-                className="basis-1/3 sm:basis-1/4 md:basis-1/6 lg:basis-1/8"
+                className="basis-1/3 sm:basis-1/4 md:basis-1/6 lg:basis-1/8 pl-2"
               >
                 {isInteractive ? (
                    <button 
                      onClick={() => onSelectCategory(category)} 
                      className={cn(
-                       "group w-full text-left p-1",
-                       selectedCategory?.id === category.id && "ring-2 ring-primary rounded-lg"
+                       "group w-full text-left p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary",
+                       selectedCategory?.id === category.id && "ring-2 ring-primary"
                      )}
                    >
                      {renderCategoryCard(category)}

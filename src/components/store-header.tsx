@@ -10,8 +10,6 @@ import { usePathname } from 'next/navigation';
 import {
   Sheet,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { CartView } from './cart-view';
@@ -59,10 +57,7 @@ export function StoreHeader() {
                     </div>
                 </Button>
               </SheetTrigger>
-              <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
-                <SheetHeader>
-                    <SheetTitle>Your Cart ({itemCount} items)</SheetTitle>
-                </SheetHeader>
+              <SheetContent className="w-full flex flex-col sm:max-w-lg p-0">
                 <CartView inSheet={true} />
               </SheetContent>
             </Sheet>

@@ -7,6 +7,7 @@ import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { SheetClose } from "@/components/ui/sheet";
 
 export function CartView({ inSheet = false }: { inSheet?: boolean }) {
   const { state, updateQuantity, removeItem, itemCount, totalPrice } = useCart();
@@ -17,16 +18,22 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
         <ShoppingBag className="h-16 w-16 text-muted-foreground" />
         <h2 className="mt-6 text-2xl font-semibold">Your cart is empty</h2>
         <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
-        <Button asChild className="mt-6">
-          <Link href="/">Start Shopping</Link>
-        </Button>
+        <SheetClose asChild>
+          <Button asChild className="mt-6">
+            <Link href="/">Start Shopping</Link>
+          </Button>
+        </SheetClose>
       </div>
     );
   }
   
   const content = (
       <div className="flex flex-col h-full">
-            {!inSheet && (
+            {inSheet ? (
+                 <SheetHeader>
+                    <SheetTitle>Your Cart ({itemCount} items)</SheetTitle>
+                </SheetHeader>
+            ) : (
                 <CardHeader>
                     <CardTitle>Your Cart ({itemCount} items)</CardTitle>
                 </CardHeader>
