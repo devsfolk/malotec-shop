@@ -26,19 +26,14 @@ export default function AdminLoginPage() {
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
         const result = await login(values.password);
-        if (result.error) {
+        if (result?.error) {
             toast({
                 variant: "destructive",
                 title: "Login Failed",
                 description: result.error,
             });
-        } else if (result.success) {
-            toast({
-                title: "Login Successful",
-                description: "Redirecting to dashboard...",
-            });
-            router.push('/dmalo/dashboard');
         }
+        // No success handling is needed here, as the action now redirects.
     }
 
     return (

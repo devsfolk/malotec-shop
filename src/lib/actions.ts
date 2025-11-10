@@ -13,8 +13,10 @@ export async function login(password: string) {
         maxAge: 60 * 60 * 24 * 7, // 1 week
         path: '/',
     });
-    return { success: true };
+    // Redirect on the server-side
+    redirect('/dmalo/dashboard');
   } else {
+    // Return an error for the client to handle
     return { error: 'Invalid password' };
   }
 }
