@@ -2,7 +2,8 @@ export type Category = {
   id: string;
   name: string;
   slug: string;
-  imageId: string;
+  imageUrl: string;
+  imageHint?: string;
   parentId?: string | null;
 };
 
@@ -12,7 +13,8 @@ export type Product = {
   slug: string;
   description: string;
   price: number;
-  imageId: string;
+  imageUrl: string;
+  imageHint?: string;
   categoryId: string;
 };
 

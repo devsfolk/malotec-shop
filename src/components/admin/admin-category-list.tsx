@@ -2,7 +2,6 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { getImage } from "@/lib/mock-data";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import type { Category } from "@/lib/types";
@@ -49,7 +48,7 @@ export function AdminCategoryList({ categories }: AdminCategoryListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[64px] sm:w-[100px]">
+          <TableHead className="w-[64px]">
             <span className="sr-only">Image</span>
           </TableHead>
           <TableHead>Name</TableHead>
@@ -61,18 +60,17 @@ export function AdminCategoryList({ categories }: AdminCategoryListProps) {
       </TableHeader>
       <TableBody>
         {categories.map((category) => {
-            const imageData = getImage(category.imageId);
             const parent = category.parentId ? categories.find(c => c.id === category.parentId) : null;
             return (
                 <TableRow key={category.id}>
                     <TableCell>
-                       {imageData && <Image
+                       {category.imageUrl && <Image
                             alt={category.name}
                             className="aspect-square rounded-md object-cover"
                             height="64"
-                            src={imageData.imageUrl}
+                            src={category.imageUrl}
                             width="64"
-                            data-ai-hint={imageData.imageHint}
+                            data-ai-hint={category.imageHint}
                         />}
                     </TableCell>
                     <TableCell className="font-medium">{category.name}</TableCell>

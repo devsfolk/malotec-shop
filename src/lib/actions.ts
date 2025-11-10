@@ -39,17 +39,17 @@ export async function logout() {
 }
 
 export async function saveProduct(formData: FormData) {
-    const id = formData.get('id') as string;
+    const id = formData.get('id') as string | null;
     const name = formData.get('name') as string;
     const description = formData.get('description') as string;
     const price = Number(formData.get('price'));
     const categoryId = formData.get('categoryId') as string;
-    const imageId = formData.get('imageId') as string;
+    const imageUrl = formData.get('imageUrl') as string;
 
     if (id) { // Update existing product
         const index = products.findIndex(p => p.id === id);
         if (index !== -1) {
-            products[index] = { ...products[index], name, description, price, categoryId, imageId, slug: slugify(name) };
+            products[index] = { ...products[index], name, description, price, categoryId, imageUrl, slug: slugify(name) };
         }
     } else { // Add new product
         const newProduct: Product = {
@@ -58,7 +58,7 @@ export async function saveProduct(formData: FormData) {
             slug: slugify(name),
             description,
             price,
-            imageId: imageId || 'prod-iphone-15', // Default image for new products
+            imageUrl: imageUrl || '',
             categoryId,
         };
         products.push(newProduct);
@@ -78,22 +78,23 @@ export async function deleteProduct(id: string) {
 }
 
 export async function saveCategory(formData: FormData) {
-    const id = formData.get('id') as string;
+    const id = formData.get('id') as string | null;
     const name = formData.get('name') as string;
-    const parentId = (formData.get('parentId') as string) || null;
-    const imageId = formData.get('imageId') as string;
+    const parentIdValue = formData.get('parentId') as string;
+    const parentId = parentIdValue && parentIdValue !== 'null' ? parentIdValue : null;
+    const imageUrl = formData.get('imageUrl') as string;
 
     if (id) { // Update existing category
         const index = categories.findIndex(c => c.id === id);
         if (index !== -1) {
-            categories[index] = { ...categories[index], name, parentId, slug: slugify(name), imageId };
+            categories[index] = { ...categories[index], name, parentId, slug: slugify(name), imageUrl };
         }
     } else { // Add new category
         const newCategory: Category = {
             id: `${Date.now()}`,
             name,
             slug: slugify(name),
-            imageId: imageId || 'cat-mobiles', // Default image
+            imageUrl: imageUrl || '',
             parentId,
         };
         categories.push(newCategory);

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { getProductBySlug, getImage, products as allMockProducts } from "@/lib/mock-data";
+import { getProductBySlug, products as allMockProducts } from "@/lib/mock-data";
 import { Card, CardContent } from "@/components/ui/card";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { Badge } from "@/components/ui/badge";
@@ -19,8 +19,6 @@ export default function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const imageData = getImage(product.imageId);
-
   return (
     <div className="container mx-auto max-w-4xl py-8 md:py-12">
       <BackButton />
@@ -29,13 +27,13 @@ export default function ProductPage({ params }: ProductPageProps) {
           <Card className="overflow-hidden">
             <CardContent className="p-0">
               <div className="aspect-square relative">
-                {imageData && (
+                {product.imageUrl && (
                     <Image
-                    src={imageData.imageUrl}
+                    src={product.imageUrl}
                     alt={product.name}
                     fill
                     className="object-cover"
-                    data-ai-hint={imageData.imageHint}
+                    data-ai-hint={product.imageHint}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     />
                 )}

@@ -7,7 +7,6 @@ import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { getImage } from "@/lib/mock-data";
 
 export function CartView() {
   const { state, updateQuantity, removeItem, itemCount, totalPrice } = useCart();
@@ -36,17 +35,16 @@ export function CartView() {
             <div className="flow-root">
               <ul role="list" className="-my-6 divide-y divide-border">
                 {state.items.map(({ product, quantity }) => {
-                  const imageData = getImage(product.imageId);
                   return (
                     <li key={product.id} className="flex py-6">
                       <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-border">
-                        {imageData && <Image
-                          src={imageData.imageUrl}
+                        {product.imageUrl && <Image
+                          src={product.imageUrl}
                           alt={product.name}
                           width={96}
                           height={96}
                           className="h-full w-full object-cover object-center"
-                          data-ai-hint={imageData.imageHint}
+                          data-ai-hint={product.imageHint}
                         />}
                       </div>
 

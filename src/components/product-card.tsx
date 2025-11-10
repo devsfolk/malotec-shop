@@ -3,27 +3,24 @@ import Image from "next/image";
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
 import type { Product } from "@/lib/types";
 import { AddToCartButton } from "./add-to-cart-button";
-import { getImage } from "@/lib/mock-data";
 
 type ProductCardProps = {
   product: Product;
 };
 
 export function ProductCard({ product }: ProductCardProps) {
-  const imageData = getImage(product.imageId);
-
   return (
     <Link href={`/product/${product.slug}`} className="group">
       <Card className="h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl">
         <CardContent className="p-0">
           <div className="aspect-square relative overflow-hidden">
-            {imageData && (
+            {product.imageUrl && (
                 <Image
-                src={imageData.imageUrl}
+                src={product.imageUrl}
                 alt={product.name}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
-                data-ai-hint={imageData.imageHint}
+                data-ai-hint={product.imageHint}
                 />
             )}
           </div>

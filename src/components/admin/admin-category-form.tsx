@@ -11,12 +11,11 @@ import type { Category } from "@/lib/types";
 import { saveCategory } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { BackButton } from "../back-button";
-import { placeholderImages } from "@/lib/placeholder-images.json";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   parentId: z.string().optional(),
-  imageId: z.string().min(1, "Image is required."),
+  imageUrl: z.string().url("Please enter a valid image URL."),
 });
 
 type AdminCategoryFormProps = {
@@ -32,7 +31,7 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
         defaultValues: {
           name: category?.name || "",
           parentId: category?.parentId || undefined,
-          imageId: category?.imageId || "",
+          imageUrl: category?.imageUrl || "",
         },
     });
 
@@ -40,6 +39,30 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
     const pageTitle = category ? "Edit Category" : "Add New Category";
     const pageDescription = category ? "Update the details of this category." : "Fill in the details for the new category.";
     const buttonText = category ? "Save Changes" : "Create Category";
+
+    async function handleSaveCategory(data: z.infer<typeof formSchema>) {
+        const formData = new FormData();
+        if (category) {
+            formData.append('id', category.id);
+        }
+        formData.append('name', data.name);
+        formData.append('parentId', data.parentId || 'null');
+        formData.append('imageUrl', data.imageUrl);
+
+        try {
+            await saveCategory(formData);
+            toast({
+                title: `Category ${category ? 'Updated' : 'Created'}`,
+                description: `The category has been successfully ${category ? 'updated' : 'created'}.`,
+            });
+        } catch (e) {
+             toast({
+                variant: 'destructive',
+                title: `Failed to ${category ? 'update' : 'create'} category`,
+                description: e instanceof Error ? e.message : "An unknown error occurred.",
+            });
+        }
+    }
 
     return (
         <>
@@ -51,24 +74,7 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
             </CardHeader>
             <CardContent>
                 <Form {...form}>
-                    <form action={async (formData) => {
-                         try {
-                            if (category) {
-                                formData.append('id', category.id);
-                            }
-                            await saveCategory(formData);
-                            toast({
-                                title: `Category ${category ? 'Updated' : 'Created'}`,
-                                description: `The category has been successfully ${category ? 'updated' : 'created'}.`,
-                            });
-                        } catch (e) {
-                             toast({
-                                variant: 'destructive',
-                                title: `Failed to ${category ? 'update' : 'create'} category`,
-                                description: "An error occurred.",
-                            });
-                        }
-                    }} className="space-y-6">
+                    <form onSubmit={form.handleSubmit(handleSaveCategory)} className="space-y-6">
                         <FormField
                             control={form.control}
                             name="name"
@@ -111,24 +117,13 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                         />
                          <FormField
                             control={form.control}
-                            name="imageId"
+                            name="imageUrl"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Image</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
-                                        <FormControl>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select an image" />
-                                            </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {placeholderImages.map((image) => (
-                                                <SelectItem key={image.id} value={image.id}>
-                                                    {image.description}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <FormLabel>Image URL</FormLabel>
+                                    <FormControl>
+                                        <Input type="url" placeholder="https://example.com/image.jpg" {...field} disabled={isSubmitting} />
+                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}

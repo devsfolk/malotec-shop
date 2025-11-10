@@ -2,7 +2,6 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { getImage } from "@/lib/mock-data";
 import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { Button } from "../ui/button";
@@ -50,7 +49,7 @@ export function AdminProductList({ products }: AdminProductListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[64px] sm:w-[100px]">
+          <TableHead className="w-[64px]">
             <span className="sr-only">Image</span>
           </TableHead>
           <TableHead>Name</TableHead>
@@ -62,17 +61,16 @@ export function AdminProductList({ products }: AdminProductListProps) {
       </TableHeader>
       <TableBody>
         {products.map((product) => {
-            const imageData = getImage(product.imageId);
             return (
                 <TableRow key={product.id}>
                     <TableCell>
-                        {imageData && <Image
+                        {product.imageUrl && <Image
                             alt={product.name}
                             className="aspect-square rounded-md object-cover"
                             height="64"
-                            src={imageData.imageUrl}
+                            src={product.imageUrl}
                             width="64"
-                            data-ai-hint={imageData.imageHint}
+                            data-ai-hint={product.imageHint}
                         />}
                     </TableCell>
                     <TableCell className="font-medium">{product.name}</TableCell>

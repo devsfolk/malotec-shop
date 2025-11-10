@@ -11,16 +11,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { Product, Category } from "@/lib/types";
 import { saveProduct } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
-import { useRouter } from "next/navigation";
 import { BackButton } from "../back-button";
-import { placeholderImages } from "@/lib/placeholder-images.json";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   description: z.string().min(10, "Description must be at least 10 characters."),
   price: z.coerce.number().min(1, "Price is required."),
   categoryId: z.string().min(1, "Category is required."),
-  imageId: z.string().min(1, "Image is required."),
+  imageUrl: z.string().url("Please enter a valid image URL."),
 });
 
 type AdminProductFormProps = {
@@ -30,7 +28,6 @@ type AdminProductFormProps = {
 
 export function AdminProductForm({ product, categories }: AdminProductFormProps) {
     const { toast } = useToast();
-    const router = useRouter();
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -39,7 +36,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
           description: product?.description || "",
           price: product?.price || 0,
           categoryId: product?.categoryId || "",
-          imageId: product?.imageId || "",
+          imageUrl: product?.imageUrl || "",
         },
     });
 
@@ -47,6 +44,33 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
     const pageTitle = product ? "Edit Product" : "Add New Product";
     const pageDescription = product ? "Update the details of this product." : "Fill in the details for the new product.";
     const buttonText = product ? "Save Changes" : "Create Product";
+
+    async function handleSaveProduct(data: z.infer<typeof formSchema>) {
+        const formData = new FormData();
+        if (product) {
+            formData.append('id', product.id);
+        }
+        formData.append('name', data.name);
+        formData.append('description', data.description);
+        formData.append('price', String(data.price));
+        formData.append('categoryId', data.categoryId);
+        formData.append('imageUrl', data.imageUrl);
+
+        try {
+            await saveProduct(formData);
+            toast({
+                title: `Product ${product ? 'Updated' : 'Created'}`,
+                description: `The product has been successfully ${product ? 'updated' : 'created'}.`,
+            });
+        } catch (e) {
+             toast({
+                variant: 'destructive',
+                title: `Failed to ${product ? 'update' : 'create'} product`,
+                description: e instanceof Error ? e.message : "An unknown error occurred.",
+            });
+        }
+    }
+
 
     return (
         <>
@@ -58,24 +82,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
             </CardHeader>
             <CardContent>
                 <Form {...form}>
-                    <form action={async (formData) => {
-                        try {
-                            if (product) {
-                                formData.append('id', product.id);
-                            }
-                            await saveProduct(formData);
-                            toast({
-                                title: `Product ${product ? 'Updated' : 'Created'}`,
-                                description: `The product has been successfully ${product ? 'updated' : 'created'}.`,
-                            });
-                        } catch (e) {
-                             toast({
-                                variant: 'destructive',
-                                title: `Failed to ${product ? 'update' : 'create'} product`,
-                                description: "An error occurred.",
-                            });
-                        }
-                    }} className="space-y-6">
+                    <form onSubmit={form.handleSubmit(handleSaveProduct)} className="space-y-6">
                         <FormField
                             control={form.control}
                             name="name"
@@ -141,24 +148,13 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                         />
                         <FormField
                             control={form.control}
-                            name="imageId"
+                            name="imageUrl"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Image</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
-                                        <FormControl>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Select an image" />
-                                            </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {placeholderImages.map((image) => (
-                                                <SelectItem key={image.id} value={image.id}>
-                                                    {image.description}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <FormLabel>Image URL</FormLabel>
+                                    <FormControl>
+                                        <Input type="url" placeholder="https://example.com/image.jpg" {...field} disabled={isSubmitting} />
+                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}
