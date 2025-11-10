@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Package, LayoutGrid } from "lucide-react";
+import { Package, LayoutGrid, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
+  { href: "/dmalo/dashboard", label: "Dashboard", icon: Home },
   { href: "/dmalo/dashboard/products", label: "Products", icon: Package },
   { href: "/dmalo/dashboard/categories", label: "Categories", icon: LayoutGrid },
 ];

@@ -11,7 +11,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import type { Product, Category } from "@/lib/types";
 import { saveProduct } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
-import { BackButton } from "../back-button";
 import { ImageUploader } from "./image-uploader";
 import { useRouter } from "next/navigation";
 
@@ -67,7 +66,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
             });
             // Use router for smoother navigation without full page reload.
             router.push('/dmalo/dashboard/products');
-            router.refresh();
+            router.refresh(); // This tells Next.js to refetch the data for the page.
         } catch (e: any) {
              toast({
                 variant: 'destructive',
@@ -79,8 +78,6 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
 
 
     return (
-        <>
-        <BackButton />
         <Card>
             <CardHeader>
                 <CardTitle>{pageTitle}</CardTitle>
@@ -156,7 +153,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                                         <FormControl>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="Select a category" />
-                                            </SelectTrigger>
+                                            </Trigger>
                                         </FormControl>
                                         <SelectContent>
                                             {categories.map((category) => (
@@ -177,6 +174,5 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                 </Form>
             </CardContent>
         </Card>
-        </>
     );
 }

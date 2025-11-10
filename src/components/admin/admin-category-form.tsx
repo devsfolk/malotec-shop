@@ -6,11 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/componentsui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Category } from "@/lib/types";
 import { saveCategory } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
-import { BackButton } from "../back-button";
 import { ImageUploader } from "./image-uploader";
 import { useRouter } from "next/navigation";
 
@@ -59,7 +58,7 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                 description: `The category has been successfully ${category ? 'updated' : 'created'}.`,
             });
             router.push('/dmalo/dashboard/categories');
-            router.refresh();
+            router.refresh(); // This tells Next.js to refetch the data for the page.
         } catch (e: any) {
              toast({
                 variant: 'destructive',
@@ -70,8 +69,6 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
     }
 
     return (
-        <>
-        <BackButton />
         <Card>
             <CardHeader>
                 <CardTitle>{pageTitle}</CardTitle>
@@ -144,6 +141,5 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                 </Form>
             </CardContent>
         </Card>
-        </>
     );
 }
