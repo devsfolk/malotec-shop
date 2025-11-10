@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/componentsui/select";
 import type { Category } from "@/lib/types";
 import { saveCategory } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { BackButton } from "../back-button";
 import { ImageUploader } from "./image-uploader";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -26,6 +27,7 @@ type AdminCategoryFormProps = {
 
 export function AdminCategoryForm({ category, categories }: AdminCategoryFormProps) {
     const { toast } = useToast();
+    const router = useRouter();
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -52,16 +54,13 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
 
         try {
             await saveCategory(formData);
-            // This toast may not be shown due to redirect, but it's good practice to have it.
             toast({
                 title: `Category ${category ? 'Updated' : 'Created'}`,
                 description: `The category has been successfully ${category ? 'updated' : 'created'}.`,
             });
+            router.push('/dmalo/dashboard/categories');
+            router.refresh();
         } catch (e: any) {
-             // Only show toast if it's not a redirect error
-             if (e.message.includes('NEXT_REDIRECT')) {
-                throw e;
-             }
              toast({
                 variant: 'destructive',
                 title: `Failed to ${category ? 'update' : 'create'} category`,

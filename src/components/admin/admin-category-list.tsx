@@ -1,4 +1,5 @@
 'use client';
+import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -25,12 +26,20 @@ type AdminCategoryListProps = {
     categories: Category[];
 }
 
-export function AdminCategoryList({ categories }: AdminCategoryListProps) {
+export function AdminCategoryList({ categories: initialCategories }: AdminCategoryListProps) {
     const { toast } = useToast();
+    const [categories, setCategories] = useState(initialCategories);
     
     const handleDelete = async (categoryId: string) => {
+        // Optimistically update UI
+        const previousCategories = categories;
+        setCategories(categories.filter(c => c.id !== categoryId));
+
         const result = await deleteCategory(categoryId);
+
         if (result?.error) {
+            // Revert on error
+            setCategories(previousCategories);
             toast({
                 variant: "destructive",
                 title: "Error",

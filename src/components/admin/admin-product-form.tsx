@@ -13,6 +13,7 @@ import { saveProduct } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { BackButton } from "../back-button";
 import { ImageUploader } from "./image-uploader";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -29,6 +30,7 @@ type AdminProductFormProps = {
 
 export function AdminProductForm({ product, categories }: AdminProductFormProps) {
     const { toast } = useToast();
+    const router = useRouter();
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -59,17 +61,15 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
 
         try {
             await saveProduct(formData);
-            // This toast may not be shown due to redirect, but it's good practice to have it.
             toast({
                 title: `Product ${product ? 'Updated' : 'Created'}`,
                 description: `The product has been successfully ${product ? 'updated' : 'created'}.`,
             });
+            // Use router for smoother navigation without full page reload.
+            router.push('/dmalo/dashboard/products');
+            router.refresh();
         } catch (e: any) {
-            // Only show toast if it's not a redirect error
-            if (e.message.includes('NEXT_REDIRECT')) {
-                throw e;
-            }
-            toast({
+             toast({
                 variant: 'destructive',
                 title: `Failed to ${product ? 'update' : 'create'} product`,
                 description: e.message || "An unknown error occurred.",

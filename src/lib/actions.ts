@@ -4,11 +4,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getAdminPassword } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
-
-// This is a temporary solution for development to persist data changes.
-// In a real app, you would use a database.
-import { writeData } from './mock-data-persisted';
 import { products, categories } from './mock-data';
+import { writeData } from './mock-data-persisted';
 import type { Product, Category } from './types';
 
 function slugify(text: string) {
@@ -65,11 +62,15 @@ export async function saveProduct(formData: FormData) {
         };
         products.push(newProduct);
     }
-    await writeData({ products, categories });
     
+    try {
+        await writeData({ products, categories });
+    } catch (e: any) {
+        throw new Error(`Failed to write data: ${e.message}`);
+    }
+
     revalidatePath('/dmalo/dashboard/products', 'page');
     revalidatePath('/', 'layout');
-    redirect('/dmalo/dashboard/products');
 }
 
 export async function deleteProduct(id: string) {
@@ -104,11 +105,15 @@ export async function saveCategory(formData: FormData) {
         };
         categories.push(newCategory);
     }
-    await writeData({ products, categories });
+    
+    try {
+        await writeData({ products, categories });
+    } catch(e: any) {
+        throw new Error(`Failed to write data: ${e.message}`);
+    }
     
     revalidatePath('/dmalo/dashboard/categories', 'page');
     revalidatePath('/', 'layout');
-    redirect('/dmalo/dashboard/categories');
 }
 
 export async function deleteCategory(id: string) {

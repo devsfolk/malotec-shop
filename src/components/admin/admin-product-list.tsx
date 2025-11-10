@@ -1,4 +1,5 @@
 'use client';
+import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, Trash2 } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -25,10 +26,14 @@ type AdminProductListProps = {
     products: Product[];
 }
 
-export function AdminProductList({ products }: AdminProductListProps) {
+export function AdminProductList({ products: initialProducts }: AdminProductListProps) {
     const { toast } = useToast();
+    const [products, setProducts] = useState(initialProducts);
 
     const handleDelete = async (productId: string) => {
+        // Optimistically update the UI
+        setProducts(products.filter(p => p.id !== productId));
+
         try {
             await deleteProduct(productId);
             toast({
@@ -36,6 +41,8 @@ export function AdminProductList({ products }: AdminProductListProps) {
                 description: "The product has been successfully deleted.",
             })
         } catch (error) {
+            // Revert UI change on error
+            setProducts(initialProducts);
             toast({
                 variant: "destructive",
                 title: "Error",
