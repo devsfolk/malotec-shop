@@ -5,8 +5,9 @@ import { redirect } from 'next/navigation';
 import { getAdminPassword } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 
-// Mock data manipulation functions - in a real app, these would interact with a database
-import { products, categories } from './mock-data';
+// This is a temporary solution for development to persist data changes.
+// In a real app, you would use a database.
+import { products, categories, writeData } from './mock-data-persisted';
 import type { Product, Category } from './types';
 
 function slugify(text: string) {
@@ -46,25 +47,34 @@ export async function saveProduct(formData: FormData) {
     const categoryId = formData.get('categoryId') as string;
     const imageUrl = formData.get('imageUrl') as string;
 
-    if (id) { // Update existing product
-        const index = products.findIndex(p => p.id === id);
-        if (index !== -1) {
-            products[index] = { ...products[index], name, description, price, categoryId, imageUrl, slug: slugify(name) };
+    try {
+        if (id) { // Update existing product
+            const index = products.findIndex(p => p.id === id);
+            if (index !== -1) {
+                products[index] = { ...products[index], name, description, price, categoryId, imageUrl, slug: slugify(name) };
+            }
+        } else { // Add new product
+            const newProduct: Product = {
+                id: `prod-${Date.now()}`,
+                name,
+                slug: slugify(name),
+                description,
+                price,
+                imageUrl: imageUrl || '',
+                categoryId,
+            };
+            products.push(newProduct);
         }
-    } else { // Add new product
-        const newProduct: Product = {
-            id: `prod-${Date.now()}`,
-            name,
-            slug: slugify(name),
-            description,
-            price,
-            imageUrl: imageUrl || '',
-            categoryId,
-        };
-        products.push(newProduct);
+        await writeData({ products, categories });
+    } catch (e: any) {
+         if (e.message.includes('NEXT_REDIRECT')) {
+            throw e;
+         }
+         return { error: `Failed to ${id ? 'update' : 'create'} product.` };
     }
-    revalidatePath('/dmalo/dashboard/products');
-    revalidatePath('/');
+    
+    revalidatePath('/dmalo/dashboard/products', 'page');
+    revalidatePath('/', 'layout');
     redirect('/dmalo/dashboard/products');
 }
 
@@ -72,9 +82,10 @@ export async function deleteProduct(id: string) {
     const index = products.findIndex(p => p.id === id);
     if (index !== -1) {
         products.splice(index, 1);
+        await writeData({ products, categories });
     }
-    revalidatePath('/dmalo/dashboard/products');
-    revalidatePath('/');
+    revalidatePath('/dmalo/dashboard/products', 'page');
+    revalidatePath('/', 'layout');
 }
 
 export async function saveCategory(formData: FormData) {
@@ -84,40 +95,46 @@ export async function saveCategory(formData: FormData) {
     const parentId = parentIdValue && parentIdValue !== 'null' ? parentIdValue : null;
     const imageUrl = formData.get('imageUrl') as string;
 
-    if (id) { // Update existing category
-        const index = categories.findIndex(c => c.id === id);
-        if (index !== -1) {
-            categories[index] = { ...categories[index], name, parentId, slug: slugify(name), imageUrl };
+    try {
+        if (id) { // Update existing category
+            const index = categories.findIndex(c => c.id === id);
+            if (index !== -1) {
+                categories[index] = { ...categories[index], name, parentId, slug: slugify(name), imageUrl };
+            }
+        } else { // Add new category
+            const newCategory: Category = {
+                id: `cat-${Date.now()}`,
+                name,
+                slug: slugify(name),
+                imageUrl: imageUrl || '',
+                parentId,
+            };
+            categories.push(newCategory);
         }
-    } else { // Add new category
-        const newCategory: Category = {
-            id: `${Date.now()}`,
-            name,
-            slug: slugify(name),
-            imageUrl: imageUrl || '',
-            parentId,
-        };
-        categories.push(newCategory);
+        await writeData({ products, categories });
+    } catch (e: any) {
+        if (e.message.includes('NEXT_REDIRECT')) {
+            throw e;
+        }
+        return { error: `Failed to ${id ? 'update' : 'create'} category.` };
     }
-
-    revalidatePath('/dmalo/dashboard/categories');
-    revalidatePath('/');
+    
+    revalidatePath('/dmalo/dashboard/categories', 'page');
+    revalidatePath('/', 'layout');
     redirect('/dmalo/dashboard/categories');
 }
 
 export async function deleteCategory(id: string) {
-    // Prevent deletion of categories that have children
     const hasChildren = categories.some(c => c.parentId === id);
     if (hasChildren) {
-        // In a real app, you'd return an error to the UI
-        console.error("Cannot delete category with sub-categories.");
         return { error: "Cannot delete category with sub-categories." };
     }
 
     const index = categories.findIndex(c => c.id === id);
     if (index !== -1) {
         categories.splice(index, 1);
+        await writeData({ products, categories });
     }
-    revalidatePath('/dmalo/dashboard/categories');
-    revalidatePath('/');
+    revalidatePath('/dmalo/dashboard/categories', 'page');
+    revalidatePath('/', 'layout');
 }

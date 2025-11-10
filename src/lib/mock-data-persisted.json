@@ -1,0 +1,208 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "name": "Mobiles",
+      "slug": "mobiles",
+      "imageUrl": "https://images.unsplash.com/photo-1621330396167-b3d451b9b83b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzbWFydHBob25lc3xlbnwwfHx8fDE3NjI2MTcxMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartphones",
+      "parentId": null
+    },
+    {
+      "id": "2",
+      "name": "Earbuds",
+      "slug": "earbuds",
+      "imageUrl": "https://images.unsplash.com/photo-1590658006821-04f4008d5717?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3aXJlbGVzcyUyMGVhcmJ1ZHN8ZW58MHx8fHwxNzYyNjQ4NzY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wireless earbuds",
+      "parentId": null
+    },
+    {
+      "id": "3",
+      "name": "Smartwatches",
+      "slug": "smartwatches",
+      "imageUrl": "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzbWFydHdhdGNofGVufDB8fHx8MTc2MjY4MjIzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartwatch",
+      "parentId": null
+    },
+    {
+      "id": "4",
+      "name": "Power Banks",
+      "slug": "power-banks",
+      "imageUrl": "https://images.unsplash.com/photo-1596207891316-23851be3cc20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb3dlciUyMGJhbmt8ZW58MHx8fHwxNzYyNzA2NzgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "power bank",
+      "parentId": null
+    },
+    {
+      "id": "5",
+      "name": "Phone Chargers",
+      "slug": "phone-chargers",
+      "imageUrl": "https://images.unsplash.com/photo-1731616103600-3fe7ccdc5a59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaG9uZSUyMGNoYXJnZXJzfGVufDB8fHx8MTc2MjcxNDIzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "phone chargers",
+      "parentId": null
+    },
+    {
+      "id": "6",
+      "name": "Mobile Accessories",
+      "slug": "mobile-accessories",
+      "imageUrl": "https://images.unsplash.com/photo-1677145503755-5a8c581671fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwaG9uZSUyMGFjY2Vzc29yaWVzfGVufDB8fHx8MTc2MjcxNDIzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "phone accessories",
+      "parentId": null
+    },
+    {
+      "id": "7",
+      "name": "Tablets",
+      "slug": "tablets",
+      "imageUrl": "https://images.unsplash.com/photo-1661595676903-ef93e28bb121?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0YWJsZXQlMjBjb21wdXRlcnxlbnwwfHx8fDE3NjI3MTQyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tablet computer",
+      "parentId": null
+    },
+    {
+      "id": "8",
+      "name": "Laptops",
+      "slug": "laptops",
+      "imageUrl": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxsYXB0b3B8ZW58MHx8fHwxNzYyNjkyNzI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laptop",
+      "parentId": null
+    },
+    {
+      "id": "9",
+      "name": "Trimmers & Shavers",
+      "slug": "trimmers-shavers",
+      "imageUrl": "https://images.unsplash.com/photo-1637503434402-0491c896566b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbGVjdHJpYyUyMHNoYXZlcnxlbnwwfHx8fDE3NjI3MTQyMzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric shaver",
+      "parentId": null
+    },
+    {
+      "id": "10",
+      "name": "Bluetooth Speakers",
+      "slug": "bluetooth-speakers",
+      "imageUrl": "https://images.unsplash.com/photo-1547052178-7f2c5a20c332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxibHVldG9vdGglMjBzcGVha2VyfGVufDB8fHx8MTc2MjYzMjA2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bluetooth speaker",
+      "parentId": null
+    },
+    {
+      "id": "11",
+      "name": "Printers",
+      "slug": "printers",
+      "imageUrl": "https://images.unsplash.com/photo-1650094980833-7373de26feb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvZmZpY2UlMjBwcmludGVyfGVufDB8fHx8MTc2MjcxNDIzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office printer",
+      "parentId": null
+    },
+    {
+      "id": "101",
+      "name": "iPhone",
+      "slug": "iphones",
+      "imageUrl": "https://images.unsplash.com/photo-1662946834880-99adabd21f80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhcHBsZSUyMGxvZ298ZW58MHx8fHwxNzYyNTk1NjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apple logo",
+      "parentId": "1"
+    },
+    {
+      "id": "102",
+      "name": "Samsung",
+      "slug": "samsung",
+      "imageUrl": "https://images.unsplash.com/photo-1591122947157-26bad3a117d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzYW1zdW5nJTIwbG9nb3xlbnwwfHx8fDE3NjI2MjM4Mzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "samsung logo",
+      "parentId": "1"
+    },
+    {
+      "id": "103",
+      "name": "Xiaomi",
+      "slug": "xiaomi",
+      "imageUrl": "https://images.unsplash.com/photo-1662948100180-7bc43f6fcab3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx4aWFvbWklMjBsb2dvfGVufDB8fHx8MTc2MjcxNDIzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "xiaomi logo",
+      "parentId": "1"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "iPhone 15 Pro",
+      "slug": "iphone-15-pro",
+      "description": "The ultimate iPhone.",
+      "price": 350000,
+      "imageUrl": "https://images.unsplash.com/photo-1616410011236-7a42121dd981?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpcGhvbmV8ZW58MHx8fHwxNzYyNzE0MjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iphone",
+      "categoryId": "101"
+    },
+    {
+      "id": "prod-2",
+      "name": "Samsung Galaxy S23 Ultra",
+      "slug": "samsung-galaxy-s23-ultra",
+      "description": "Experience the epic in everyday life.",
+      "price": 320000,
+      "imageUrl": "https://images.unsplash.com/photo-1691452194257-57e0f170c32e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYW1zdW5nJTIwcGhvbmV8ZW58MHx8fHwxNzYyNjg1MTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "samsung phone",
+      "categoryId": "102"
+    },
+    {
+      "id": "prod-3",
+      "name": "Pixel Buds Pro",
+      "slug": "pixel-buds-pro",
+      "description": "Wireless earbuds with premium sound.",
+      "price": 45000,
+      "imageUrl": "https://images.unsplash.com/photo-1574920162043-b872873f19c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxlYXJidWRzfGVufDB8fHx8MTc2MjYxMTgyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "earbuds",
+      "categoryId": "2"
+    },
+    {
+      "id": "prod-4",
+      "name": "Apple Watch Series 9",
+      "slug": "apple-watch-series-9",
+      "description": "Smarter. Brighter. Mightier.",
+      "price": 120000,
+      "imageUrl": "https://images.unsplash.com/photo-1553545204-4f7d339aa06a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzbWFydHdhdGNofGVufDB8fHx8MTc2MjY4MjIzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smartwatch",
+      "categoryId": "3"
+    },
+    {
+      "id": "prod-5",
+      "name": "Anker PowerCore 20K",
+      "slug": "anker-powercore-20k",
+      "description": "High-capacity portable charger.",
+      "price": 15000,
+      "imageUrl": "https://images.unsplash.com/photo-1614399113305-a127bb2ca893?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwb3dlciUyMGJhbmt8ZW58MHx8fHwxNzYyNzA2NzgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "power bank",
+      "categoryId": "4"
+    },
+    {
+      "id": "prod-6",
+      "name": "MacBook Air M2",
+      "slug": "macbook-air-m2",
+      "description": "Impressively big screen. Impossibly thin design.",
+      "price": 280000,
+      "imageUrl": "https://images.unsplash.com/photo-1710905219584-8521769e3678?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtYWNib29rJTIwYWlyfGVufDB8fHx8MTc2MjY4NjA0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "macbook air",
+      "categoryId": "8"
+    },
+    {
+      "id": "prod-7",
+      "name": "iPhone 14",
+      "slug": "iphone-14",
+      "description": "A total powerhouse.",
+      "price": 280000,
+      "imageUrl": "https://images.unsplash.com/photo-1616410011236-7a42121dd981?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpcGhvbmV8ZW58MHx8fHwxNzYyNzE0MjM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iphone",
+      "categoryId": "101"
+    },
+    {
+      "id": "prod-8",
+      "name": "Samsung Galaxy A54",
+      "slug": "samsung-galaxy-a54",
+      "description": "Awesome is for everyone.",
+      "price": 110000,
+      "imageUrl": "https://images.unsplash.com/photo-1691452194257-57e0f170c32e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYW1zdW5nJTIwcGhvbmV8ZW58MHx8fHwxNzYyNjg1MTg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "samsung phone",
+      "categoryId": "102"
+    },
+    {
+      "id": "prod-9",
+      "name": "Xiaomi Redmi Note 12",
+      "slug": "xiaomi-redmi-note-12",
+      "description": "Vivid AMOLED display, smooth performance.",
+      "price": 45000,
+      "imageUrl": "https://images.unsplash.com/photo-1687989938889-f472d73347f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx4aWFvbWklMjBwaG9uZXxlbnwwfHx8fDE3NjM0MTE1MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "xiaomi phone",
+      "categoryId": "103"
+    }
+  ]
+}
