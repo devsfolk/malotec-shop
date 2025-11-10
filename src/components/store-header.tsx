@@ -60,6 +60,9 @@ export function StoreHeader() {
                 </Button>
               </SheetTrigger>
               <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
+                <SheetHeader>
+                    <SheetTitle>Your Cart ({itemCount} items)</SheetTitle>
+                </SheetHeader>
                 <CartView inSheet={true} />
               </SheetContent>
             </Sheet>

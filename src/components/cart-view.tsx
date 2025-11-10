@@ -26,10 +26,12 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
   
   const content = (
       <div className="flex flex-col h-full">
-            <CardHeader>
-                <CardTitle>Your Cart ({itemCount} items)</CardTitle>
-            </CardHeader>
-            <CardContent className="flex-grow overflow-y-auto pr-4">
+            {!inSheet && (
+                <CardHeader>
+                    <CardTitle>Your Cart ({itemCount} items)</CardTitle>
+                </CardHeader>
+            )}
+            <CardContent className="flex-grow overflow-y-auto pr-4 pt-6">
                 <div className="flow-root">
                 <ul role="list" className="-my-6 divide-y divide-border">
                     {state.items.map(({ product, quantity }) => {
