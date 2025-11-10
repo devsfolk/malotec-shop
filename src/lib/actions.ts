@@ -2,11 +2,11 @@
 
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'burneymalo';
+import { getAdminPassword } from '@/lib/auth';
 
 export async function login(password: string) {
-  if (password === ADMIN_PASSWORD) {
+  const adminPassword = getAdminPassword();
+  if (password === adminPassword) {
     cookies().set('malotec-admin-password', password, { 
         httpOnly: true, 
         secure: process.env.NODE_ENV === 'production',
