@@ -22,7 +22,7 @@ export default function DashboardPage() {
           <p className="text-muted-foreground">
             Manage your store's products and categories.
           </p>
-          <div className="mt-4 flex gap-4">
+          <div className="mt-4 flex flex-col md:flex-row gap-4">
               <Card>
                 <CardHeader>
                     <CardTitle>{products.length}</CardTitle>

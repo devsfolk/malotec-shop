@@ -3,6 +3,20 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getAdminPassword } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
+
+// Mock data manipulation functions - in a real app, these would interact with a database
+import { products, categories } from './mock-data';
+import type { Product, Category } from './types';
+
+function slugify(text: string) {
+    return text.toString().toLowerCase()
+      .replace(/\s+/g, '-')           // Replace spaces with -
+      .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+      .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+      .replace(/^-+/, '')             // Trim - from start of text
+      .replace(/-+$/, '');            // Trim - from end of text
+}
 
 export async function login(password: string) {
   const adminPassword = getAdminPassword();
@@ -13,10 +27,8 @@ export async function login(password: string) {
         maxAge: 60 * 60 * 24 * 7, // 1 week
         path: '/',
     });
-    // Redirect on the server-side
     redirect('/dmalo/dashboard');
   } else {
-    // Return an error for the client to handle
     return { error: 'Invalid password' };
   }
 }
@@ -24,4 +36,85 @@ export async function login(password: string) {
 export async function logout() {
     cookies().delete('malotec-admin-password');
     redirect('/dmalo');
+}
+
+export async function saveProduct(formData: FormData) {
+    const id = formData.get('id') as string;
+    const name = formData.get('name') as string;
+    const description = formData.get('description') as string;
+    const price = Number(formData.get('price'));
+    const categoryId = formData.get('categoryId') as string;
+
+    if (id) { // Update existing product
+        const index = products.findIndex(p => p.id === id);
+        if (index !== -1) {
+            products[index] = { ...products[index], name, description, price, categoryId, slug: slugify(name) };
+        }
+    } else { // Add new product
+        const newProduct: Product = {
+            id: `prod-${Date.now()}`,
+            name,
+            slug: slugify(name),
+            description,
+            price,
+            imageId: 'prod-iphone-15', // Default image for new products
+            categoryId,
+        };
+        products.push(newProduct);
+    }
+    revalidatePath('/dmalo/dashboard/products');
+    revalidatePath('/');
+    redirect('/dmalo/dashboard/products');
+}
+
+export async function deleteProduct(id: string) {
+    const index = products.findIndex(p => p.id === id);
+    if (index !== -1) {
+        products.splice(index, 1);
+    }
+    revalidatePath('/dmalo/dashboard/products');
+    revalidatePath('/');
+}
+
+export async function saveCategory(formData: FormData) {
+    const id = formData.get('id') as string;
+    const name = formData.get('name') as string;
+    const parentId = (formData.get('parentId') as string) || null;
+
+    if (id) { // Update existing category
+        const index = categories.findIndex(c => c.id === id);
+        if (index !== -1) {
+            categories[index] = { ...categories[index], name, parentId, slug: slugify(name) };
+        }
+    } else { // Add new category
+        const newCategory: Category = {
+            id: `${Date.now()}`,
+            name,
+            slug: slugify(name),
+            imageId: 'cat-mobiles', // Default image
+            parentId,
+        };
+        categories.push(newCategory);
+    }
+
+    revalidatePath('/dmalo/dashboard/categories');
+    revalidatePath('/');
+    redirect('/dmalo/dashboard/categories');
+}
+
+export async function deleteCategory(id: string) {
+    // Prevent deletion of categories that have children
+    const hasChildren = categories.some(c => c.parentId === id);
+    if (hasChildren) {
+        // In a real app, you'd return an error to the UI
+        console.error("Cannot delete category with sub-categories.");
+        return { error: "Cannot delete category with sub-categories." };
+    }
+
+    const index = categories.findIndex(c => c.id === id);
+    if (index !== -1) {
+        categories.splice(index, 1);
+    }
+    revalidatePath('/dmalo/dashboard/categories');
+    revalidatePath('/');
 }

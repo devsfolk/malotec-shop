@@ -28,12 +28,17 @@ export const products: Product[] = [
   { id: 'prod-6', name: 'MacBook Air M2', slug: 'macbook-air-m2', description: 'Impressively big screen. Impossibly thin design.', price: 280000, imageId: 'prod-macbook-air', categoryId: '8' },
   { id: 'prod-7', name: 'iPhone 14', slug: 'iphone-14', description: 'A total powerhouse.', price: 280000, imageId: 'prod-iphone-15', categoryId: '101' },
   { id: 'prod-8', name: 'Samsung Galaxy A54', slug: 'samsung-galaxy-a54', description: 'Awesome is for everyone.', price: 110000, imageId: 'prod-samsung-s23', categoryId: '102' },
+  { id: 'prod-9', name: 'Xiaomi Redmi Note 12', slug: 'xiaomi-redmi-note-12', description: 'Vivid AMOLED display, smooth performance.', price: 45000, imageId: 'prod-xiaomi-note-12', categoryId: '103' },
 ];
 
 // Helper functions to query mock data
 export const getCategories = (parentId: string | null = null) => {
   return categories.filter(c => c.parentId === parentId);
 };
+
+export const getCategoryById = (id: string) => {
+    return categories.find(c => c.id === id);
+}
 
 export const getCategoryBySlug = (slug: string) => {
   return categories.find(c => c.slug === slug);
@@ -54,6 +59,10 @@ export const getProductById = (id: string) => {
 
 export const getAllProducts = () => {
   return products;
+}
+
+export const getAllCategories = () => {
+    return categories;
 }
 
 export const getImage = (id: string) => {
