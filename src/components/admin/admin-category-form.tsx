@@ -52,15 +52,20 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
 
         try {
             await saveCategory(formData);
+            // This toast may not be shown due to redirect, but it's good practice to have it.
             toast({
                 title: `Category ${category ? 'Updated' : 'Created'}`,
                 description: `The category has been successfully ${category ? 'updated' : 'created'}.`,
             });
-        } catch (e) {
+        } catch (e: any) {
+             // Only show toast if it's not a redirect error
+             if (e.message.includes('NEXT_REDIRECT')) {
+                throw e;
+             }
              toast({
                 variant: 'destructive',
                 title: `Failed to ${category ? 'update' : 'create'} category`,
-                description: e instanceof Error ? e.message : "An unknown error occurred.",
+                description: e.message || "An unknown error occurred.",
             });
         }
     }

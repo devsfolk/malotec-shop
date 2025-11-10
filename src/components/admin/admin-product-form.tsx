@@ -59,15 +59,20 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
 
         try {
             await saveProduct(formData);
+            // This toast may not be shown due to redirect, but it's good practice to have it.
             toast({
                 title: `Product ${product ? 'Updated' : 'Created'}`,
                 description: `The product has been successfully ${product ? 'updated' : 'created'}.`,
             });
-        } catch (e) {
-             toast({
+        } catch (e: any) {
+            // Only show toast if it's not a redirect error
+            if (e.message.includes('NEXT_REDIRECT')) {
+                throw e;
+            }
+            toast({
                 variant: 'destructive',
                 title: `Failed to ${product ? 'update' : 'create'} product`,
-                description: e instanceof Error ? e.message : "An unknown error occurred.",
+                description: e.message || "An unknown error occurred.",
             });
         }
     }
