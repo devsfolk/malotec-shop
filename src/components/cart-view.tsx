@@ -14,7 +14,7 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
 
   if (itemCount === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-[50vh] text-center">
+      <div className="flex flex-col items-center justify-center h-[50vh] text-center p-4">
         <ShoppingBag className="h-16 w-16 text-muted-foreground" />
         <h2 className="mt-6 text-2xl font-semibold">Your cart is empty</h2>
         <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
@@ -29,16 +29,12 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
   
   const content = (
       <div className="flex flex-col h-full">
-            {inSheet ? (
-                 <SheetHeader>
-                    <SheetTitle>Your Cart ({itemCount} items)</SheetTitle>
-                </SheetHeader>
-            ) : (
+            {!inSheet && (
                 <CardHeader>
                     <CardTitle>Your Cart ({itemCount} items)</CardTitle>
                 </CardHeader>
             )}
-            <CardContent className="flex-grow overflow-y-auto pr-4 pt-6">
+            <CardContent className="flex-grow overflow-y-auto px-6 pt-6">
                 <div className="flow-root">
                 <ul role="list" className="-my-6 divide-y divide-border">
                     {state.items.map(({ product, quantity }) => {
@@ -88,7 +84,7 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
                 </div>
             </CardContent>
 
-            <CardFooter className="flex-col items-stretch space-y-4 border-t pt-6">
+            <CardFooter className="flex-col items-stretch space-y-4 border-t px-6 pt-6">
                 <div className="space-y-2">
                     <div className="flex justify-between">
                         <span>Subtotal</span>
@@ -104,18 +100,18 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
                         <span>Rs {totalPrice.toLocaleString()}</span>
                     </div>
                 </div>
-                <Button asChild className="w-full" size="lg">
-                    <Link href="/checkout">Proceed to Checkout</Link>
-                </Button>
+                 <SheetClose asChild>
+                    <Button asChild className="w-full" size="lg">
+                        <Link href="/checkout">Proceed to Checkout</Link>
+                    </Button>
+                </SheetClose>
             </CardFooter>
       </div>
   )
 
-
   if (inSheet) {
     return content;
   }
-
 
   return (
     <div className="grid md:grid-cols-3 gap-8">
