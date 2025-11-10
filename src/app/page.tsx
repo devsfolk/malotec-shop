@@ -10,10 +10,10 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       <HeroSlider />
-      <CategorySelector categories={topLevelCategories} />
+      <CategorySelector categories={topLevelCategories} title="Categories" />
       <section className="w-full py-6 md:py-12">
         <div className="container px-4 md:px-6">
-          <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl md:text-4xl text-center mb-8 font-headline">
+          <h2 className="text-2xl font-bold tracking-tighter text-left mb-8 font-headline">
             All Products
           </h2>
           <ProductGrid products={allProducts} />

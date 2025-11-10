@@ -1,16 +1,20 @@
 "use client";
 
+import { useRef } from "react";
+import Autoplay from "embla-carousel-autoplay";
 import { Bike, HandCoins } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 
 export function HeroSlider() {
+  const plugin = useRef(
+    Autoplay({ delay: 1000, stopOnInteraction: true })
+  );
+
   const slides = [
     {
       id: "hero-delivery",
@@ -25,19 +29,22 @@ export function HeroSlider() {
   ];
 
   return (
-    <section className="w-full py-6 md:py-12">
+    <section className="w-full py-6 md:py-8">
       <Carousel
         className="w-full"
         opts={{
           loop: true,
         }}
+        plugins={[plugin.current]}
+        onMouseEnter={plugin.current.stop}
+        onMouseLeave={plugin.current.reset}
       >
         <CarouselContent>
           {slides.map((slide) => {
             return (
               <CarouselItem key={slide.id}>
                 <Card className="overflow-hidden bg-secondary border-0 shadow-none">
-                  <CardContent className="relative flex aspect-[2/1] md:aspect-[3/1] items-center justify-center p-0">
+                  <CardContent className="relative flex aspect-[3/1] md:aspect-[4/1] items-center justify-center p-0">
                     <div className="relative z-10 flex flex-col items-center gap-4 text-center text-secondary-foreground p-4">
                       {slide.icon}
                       <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
@@ -50,8 +57,6 @@ export function HeroSlider() {
             );
           })}
         </CarouselContent>
-        <CarouselPrevious className="absolute left-4" />
-        <CarouselNext className="absolute right-4" />
       </Carousel>
     </section>
   );

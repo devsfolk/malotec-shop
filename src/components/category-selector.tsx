@@ -20,9 +20,9 @@ export function CategorySelector({
   title = "Shop by Category",
 }: CategorySelectorProps) {
   return (
-    <section className="w-full py-6 md:py-12">
+    <section className="w-full pt-6 pb-2 md:pt-12 md:pb-4">
       <div className="container px-4 md:px-6">
-        <h2 className="text-2xl font-bold tracking-tighter sm:text-3xl md:text-4xl text-center mb-8 font-headline">
+        <h2 className="text-xl font-bold tracking-tighter text-left mb-6 font-headline">
           {title}
         </h2>
         <Carousel
@@ -35,7 +35,7 @@ export function CategorySelector({
             {categories.map((category) => (
               <CarouselItem
                 key={category.id}
-                className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/8"
+                className="basis-1/4 sm:basis-1/5 md:basis-1/6 lg:basis-1/8"
               >
                 <Link href={`/category/${category.slug}`} className="group">
                   <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
@@ -51,8 +51,8 @@ export function CategorySelector({
                           />
                         )}
                       </div>
-                      <div className="p-3 text-center">
-                        <h3 className="text-sm font-semibold">{category.name}</h3>
+                      <div className="p-2 text-center">
+                        <h3 className="text-xs font-semibold">{category.name}</h3>
                       </div>
                     </CardContent>
                   </Card>
