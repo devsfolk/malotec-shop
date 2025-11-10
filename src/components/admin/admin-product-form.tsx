@@ -12,13 +12,14 @@ import type { Product, Category } from "@/lib/types";
 import { saveProduct } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { BackButton } from "../back-button";
+import { ImageUploader } from "./image-uploader";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   description: z.string().min(10, "Description must be at least 10 characters."),
   price: z.coerce.number().min(1, "Price is required."),
   categoryId: z.string().min(1, "Category is required."),
-  imageUrl: z.string().url("Please enter a valid image URL."),
+  imageUrl: z.string().min(1, "An image URL or upload is required."),
 });
 
 type AdminProductFormProps = {
@@ -85,6 +86,24 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                     <form onSubmit={form.handleSubmit(handleSaveProduct)} className="space-y-6">
                         <FormField
                             control={form.control}
+                            name="imageUrl"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Product Image</FormLabel>
+                                    <FormControl>
+                                        <ImageUploader 
+                                            value={field.value} 
+                                            onChange={field.onChange}
+                                            disabled={isSubmitting}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        <FormField
+                            control={form.control}
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
@@ -142,19 +161,6 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="imageUrl"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Image URL</FormLabel>
-                                    <FormControl>
-                                        <Input type="url" placeholder="https://example.com/image.jpg" {...field} disabled={isSubmitting} />
-                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}

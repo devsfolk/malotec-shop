@@ -11,11 +11,12 @@ import type { Category } from "@/lib/types";
 import { saveCategory } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { BackButton } from "../back-button";
+import { ImageUploader } from "./image-uploader";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   parentId: z.string().optional(),
-  imageUrl: z.string().url("Please enter a valid image URL."),
+  imageUrl: z.string().min(1, "An image URL or upload is required."),
 });
 
 type AdminCategoryFormProps = {
@@ -77,6 +78,23 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                     <form onSubmit={form.handleSubmit(handleSaveCategory)} className="space-y-6">
                         <FormField
                             control={form.control}
+                            name="imageUrl"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Category Image</FormLabel>
+                                    <FormControl>
+                                        <ImageUploader 
+                                            value={field.value} 
+                                            onChange={field.onChange}
+                                            disabled={isSubmitting}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
@@ -111,19 +129,6 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                         <FormField
-                            control={form.control}
-                            name="imageUrl"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Image URL</FormLabel>
-                                    <FormControl>
-                                        <Input type="url" placeholder="https://example.com/image.jpg" {...field} disabled={isSubmitting} />
-                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}
