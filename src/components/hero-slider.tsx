@@ -12,7 +12,7 @@ import {
 
 export function HeroSlider() {
   const plugin = useRef(
-    Autoplay({ delay: 1000, stopOnInteraction: true })
+    Autoplay({ delay: 4000, stopOnInteraction: true })
   );
 
   const slides = [
@@ -29,7 +29,7 @@ export function HeroSlider() {
   ];
 
   return (
-    <section className="w-full py-6 md:py-8">
+    <section className="w-full pt-2">
       <Carousel
         className="w-full"
         opts={{
@@ -44,7 +44,7 @@ export function HeroSlider() {
             return (
               <CarouselItem key={slide.id}>
                 <Card className="overflow-hidden bg-secondary border-0 shadow-none">
-                  <CardContent className="relative flex aspect-[3/1] md:aspect-[4/1] items-center justify-center p-0">
+                  <CardContent className="relative flex aspect-[4/1] md:aspect-[5/1] items-center justify-center p-0">
                     <div className="relative z-10 flex flex-col items-center gap-4 text-center text-secondary-foreground p-4">
                       {slide.icon}
                       <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
