@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
 import type { Product } from "@/lib/types";
@@ -6,11 +5,21 @@ import { AddToCartButton } from "./add-to-cart-button";
 
 type ProductCardProps = {
   product: Product;
+  onProductClick?: (product: Product) => void;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, onProductClick }: ProductCardProps) {
+    const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+        // We stop propagation to prevent the AddToCartButton's click handler
+        // from also triggering this one.
+        if (onProductClick && !(e.target as HTMLElement).closest('button')) {
+            e.preventDefault();
+            onProductClick(product);
+        }
+    };
+    
   return (
-    <Link href={`/product/${product.slug}`} className="group">
+    <div onClick={handleCardClick} className={`group cursor-pointer ${onProductClick ? '' : 'pointer-events-none'}`}>
       <Card className="h-full flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl">
         <CardContent className="p-0">
           <div className="aspect-square relative overflow-hidden">
@@ -37,6 +46,6 @@ export function ProductCard({ product }: ProductCardProps) {
           <AddToCartButton product={product} variant="secondary" />
         </CardFooter>
       </Card>
-    </Link>
+    </div>
   );
 }

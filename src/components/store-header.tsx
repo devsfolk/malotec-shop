@@ -7,6 +7,14 @@ import { Button } from '@/components/ui/button';
 import { useCart } from '@/hooks/use-cart';
 import { Badge } from '@/components/ui/badge';
 import { usePathname } from 'next/navigation';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { CartView } from './cart-view';
 
 export function StoreHeader() {
   const { itemCount } = useCart();
@@ -38,18 +46,23 @@ export function StoreHeader() {
               </div>
               <span className="text-sm font-medium text-muted-foreground hidden sm:inline">Operational</span>
             </div>
-            <Link href="/cart" passHref>
-              <Button variant="ghost" size="icon" aria-label="Shopping Cart">
-                <div className="relative">
-                  <ShoppingBag className="h-5 w-5" />
-                  {itemCount > 0 && (
-                    <Badge variant="destructive" className="absolute -right-2 -top-2 h-5 w-5 justify-center rounded-full p-0 text-xs">
-                      {itemCount}
-                    </Badge>
-                  )}
-                </div>
-              </Button>
-            </Link>
+             <Sheet>
+              <SheetTrigger asChild>
+                 <Button variant="ghost" size="icon" aria-label="Shopping Cart">
+                    <div className="relative">
+                    <ShoppingBag className="h-5 w-5" />
+                    {itemCount > 0 && (
+                        <Badge variant="destructive" className="absolute -right-2 -top-2 h-5 w-5 justify-center rounded-full p-0 text-xs">
+                        {itemCount}
+                        </Badge>
+                    )}
+                    </div>
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
+                <CartView inSheet={true} />
+              </SheetContent>
+            </Sheet>
           </nav>
         </div>
       </div>

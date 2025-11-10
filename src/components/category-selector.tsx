@@ -21,7 +21,7 @@ type CategorySelectorProps = {
 
 export function CategorySelector({
   categories,
-  title = "Shop by Category",
+  title = "Categories",
   onSelectCategory,
   selectedCategory,
 }: CategorySelectorProps) {
@@ -49,9 +49,9 @@ export function CategorySelector({
   );
 
   return (
-    <section className="w-full pt-6 pb-2 md:pt-12 md:pb-4">
+    <section className="w-full pt-6 md:pt-8">
       <div className="container px-4 md:px-6">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold tracking-tighter text-left font-headline">
             {title}
             </h2>
@@ -60,7 +60,7 @@ export function CategorySelector({
                     variant="ghost" 
                     size="sm"
                     onClick={() => onSelectCategory(null)}
-                    className={cn(!selectedCategory && "bg-accent")}
+                    className={cn("text-xs",!selectedCategory && "bg-accent")}
                 >
                     View All
                 </Button>
@@ -69,35 +69,34 @@ export function CategorySelector({
         <Carousel
           opts={{
             align: "start",
+            dragFree: true,
           }}
-          className="w-full"
+          className="w-full -ml-4"
         >
-          <CarouselContent>
+          <CarouselContent className="pl-4">
             {categories.map((category) => (
               <CarouselItem
                 key={category.id}
-                className="basis-1/4 sm:basis-1/5 md:basis-1/6 lg:basis-1/8"
+                className="basis-1/3 sm:basis-1/4 md:basis-1/6 lg:basis-1/8"
               >
                 {isInteractive ? (
                    <button 
                      onClick={() => onSelectCategory(category)} 
                      className={cn(
-                       "group w-full text-left",
+                       "group w-full text-left p-1",
                        selectedCategory?.id === category.id && "ring-2 ring-primary rounded-lg"
                      )}
                    >
                      {renderCategoryCard(category)}
                    </button>
                 ) : (
-                    <Link href={`/category/${category.slug}`} className="group">
+                    <Link href={`/category/${category.slug}`} className="group block p-1">
                         {renderCategoryCard(category)}
                     </Link>
                 )}
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
         </Carousel>
       </div>
     </section>

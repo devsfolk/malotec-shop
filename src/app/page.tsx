@@ -6,6 +6,8 @@ import { CategorySelector } from "@/components/category-selector";
 import { ProductGrid } from "@/components/product-grid";
 import { getAllProducts, getCategories, getProductsByCategory, categories as allMockCategories } from "@/lib/mock-data";
 import type { Product, Category } from "@/lib/types";
+import { ProductDetailModal } from "@/components/product-detail-modal";
+
 
 export default function HomePage() {
   const topLevelCategories = getCategories();
@@ -13,6 +15,8 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [products, setProducts] = useState<Product[]>(allProducts);
   const [gridTitle, setGridTitle] = useState<string>("All Products");
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
 
   const handleSelectCategory = (category: Category | null) => {
     setSelectedCategory(category);
@@ -33,6 +37,14 @@ export default function HomePage() {
     }
   };
 
+  const handleProductClick = (product: Product) => {
+    setSelectedProduct(product);
+  };
+
+  const handleModalClose = () => {
+    setSelectedProduct(null);
+  }
+
 
   return (
     <div className="flex flex-col">
@@ -48,9 +60,16 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold tracking-tighter text-left mb-8 font-headline">
             {gridTitle}
           </h2>
-          <ProductGrid products={products} />
+          <ProductGrid products={products} onProductClick={handleProductClick} />
         </div>
       </section>
+      {selectedProduct && (
+        <ProductDetailModal 
+          product={selectedProduct} 
+          isOpen={!!selectedProduct}
+          onClose={handleModalClose}
+        />
+      )}
     </div>
   );
 }
