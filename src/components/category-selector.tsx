@@ -28,7 +28,6 @@ export function CategorySelector({
         <Carousel
           opts={{
             align: "start",
-            loop: true,
           }}
           className="w-full"
         >
@@ -36,7 +35,7 @@ export function CategorySelector({
             {categories.map((category) => (
               <CarouselItem
                 key={category.id}
-                className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6"
+                className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/8"
               >
                 <Link href={`/category/${category.slug}`} className="group">
                   <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
