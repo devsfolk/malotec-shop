@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -17,18 +18,18 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
 
 
   if (itemCount === 0) {
-    return (
+    const content = (
       <div className="flex flex-col items-center justify-center h-[50vh] text-center p-4">
         <ShoppingBag className="h-16 w-16 text-muted-foreground" />
         <h2 className="mt-6 text-2xl font-semibold">Your cart is empty</h2>
         <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
-        <SheetClose asChild>
-          <Button asChild className="mt-6">
+        <Button asChild className="mt-6">
             <Link href="/">Start Shopping</Link>
-          </Button>
-        </SheetClose>
+        </Button>
       </div>
     );
+
+    return inSheet ? <SheetClose asChild>{content}</SheetClose> : content;
   }
 
   const handleCheckoutClick = () => {
@@ -36,6 +37,12 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
       router.push('/cart');
     }
   }
+
+  const checkoutButton = (
+    <Button asChild={!inSheet} onClick={handleCheckoutClick} className="w-full" size="lg">
+      {inSheet ? <Link href="/cart">Proceed to Checkout</Link> : <span>Confirm Order</span>}
+    </Button>
+  );
   
   const content = (
       <div className="flex flex-col h-full">
@@ -105,11 +112,11 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
                         <span>Rs {totalPrice.toLocaleString()}</span>
                     </div>
                 </div>
-                 <SheetClose asChild>
-                    <Button asChild={!inSheet} onClick={handleCheckoutClick} className="w-full" size="lg">
-                      {inSheet ? <Link href="/cart">Proceed to Checkout</Link> : <span>Confirm Order</span>}
-                    </Button>
-                </SheetClose>
+                {inSheet ? (
+                  <SheetClose asChild>{checkoutButton}</SheetClose>
+                ) : (
+                  checkoutButton
+                )}
             </CardFooter>
       </div>
   )
@@ -124,3 +131,4 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
     </Card>
   );
 }
+
