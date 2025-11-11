@@ -12,7 +12,6 @@ import { saveCategory } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
 import { ImageUploader } from "./image-uploader";
 import { useRouter } from "next/navigation";
-import { DashboardBackButton } from "./dashboard-back-button";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -70,7 +69,6 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
     }
 
     return (
-        <>
         <Card>
             <CardHeader>
                 <CardTitle>{pageTitle}</CardTitle>
@@ -143,6 +141,5 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                 </Form>
             </CardContent>
         </Card>
-        </>
     );
 }
