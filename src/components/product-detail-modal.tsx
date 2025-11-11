@@ -25,8 +25,9 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-3xl p-0">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 items-start">
+           {/* Image Section */}
           <div className="p-4 md:p-6">
-            <div className="aspect-square relative rounded-lg overflow-hidden bg-muted">
+            <div className="aspect-square relative rounded-lg overflow-hidden">
               {product.imageUrl && (
                 <Image
                   src={product.imageUrl}
@@ -39,6 +40,7 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
               )}
             </div>
           </div>
+          {/* Details Section */}
           <div className="flex flex-col justify-center space-y-6 p-6 pt-0 md:pt-6">
             <DialogHeader>
               <DialogTitle className="text-2xl md:text-3xl font-bold font-headline">{product.name}</DialogTitle>
