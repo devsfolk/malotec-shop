@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { SheetClose } from "@/components/ui/sheet";
 import { useRouter } from "next/navigation";
@@ -16,20 +16,21 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
   const { state, updateQuantity, removeItem, itemCount, totalPrice } = useCart();
   const router = useRouter();
 
-
   if (itemCount === 0) {
-    const content = (
+    const startShoppingButton = (
+        <Button asChild className="mt-6">
+            <Link href="/">Start Shopping</Link>
+        </Button>
+    );
+
+    return (
       <div className="flex flex-col items-center justify-center h-[50vh] text-center p-4">
         <ShoppingBag className="h-16 w-16 text-muted-foreground" />
         <h2 className="mt-6 text-2xl font-semibold">Your cart is empty</h2>
         <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
-        <Button asChild className="mt-6">
-            <Link href="/">Start Shopping</Link>
-        </Button>
+        {inSheet ? <SheetClose asChild>{startShoppingButton}</SheetClose> : startShoppingButton}
       </div>
     );
-
-    return inSheet ? <SheetClose asChild>{content}</SheetClose> : content;
   }
 
   const handleCheckoutClick = () => {
@@ -131,4 +132,3 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
     </Card>
   );
 }
-
