@@ -24,17 +24,19 @@ export function ProductDetailModal({ product, isOpen, onClose }: ProductDetailMo
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-3xl p-0">
-        <div className="grid md:grid-cols-2 gap-6 items-start">
-            <div className="aspect-square relative bg-muted rounded-tl-lg rounded-bl-lg overflow-hidden">
+        <div className="grid md:grid-cols-2 gap-0 items-start">
+            <div className="aspect-square relative bg-muted rounded-tl-lg rounded-bl-lg overflow-hidden p-4 md:p-6">
                 {product.imageUrl && (
-                    <Image
-                    src={product.imageUrl}
-                    alt={product.name}
-                    fill
-                    className="object-contain"
-                    data-ai-hint={product.imageHint}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    />
+                    <div className="relative aspect-square">
+                        <Image
+                            src={product.imageUrl}
+                            alt={product.name}
+                            fill
+                            className="object-contain"
+                            data-ai-hint={product.imageHint}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                    </div>
                 )}
             </div>
             <div className="flex flex-col justify-center space-y-6 p-6">

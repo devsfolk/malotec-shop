@@ -8,9 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { SheetClose } from "@/components/ui/sheet";
+import { useRouter } from "next/navigation";
+
 
 export function CartView({ inSheet = false }: { inSheet?: boolean }) {
   const { state, updateQuantity, removeItem, itemCount, totalPrice } = useCart();
+  const router = useRouter();
+
 
   if (itemCount === 0) {
     return (
@@ -26,14 +30,15 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
       </div>
     );
   }
+
+  const handleCheckoutClick = () => {
+    if (inSheet) {
+      router.push('/cart');
+    }
+  }
   
   const content = (
       <div className="flex flex-col h-full">
-            {!inSheet && (
-                <CardHeader>
-                    <CardTitle>Your Cart ({itemCount} items)</CardTitle>
-                </CardHeader>
-            )}
             <CardContent className="flex-grow overflow-y-auto px-6 pt-6">
                 <div className="flow-root">
                 <ul role="list" className="-my-6 divide-y divide-border">
@@ -101,8 +106,8 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
                     </div>
                 </div>
                  <SheetClose asChild>
-                    <Button asChild className="w-full" size="lg">
-                        <Link href="/checkout">Proceed to Checkout</Link>
+                    <Button asChild={!inSheet} onClick={handleCheckoutClick} className="w-full" size="lg">
+                      {inSheet ? <Link href="/cart">Proceed to Checkout</Link> : <span>Confirm Order</span>}
                     </Button>
                 </SheetClose>
             </CardFooter>
@@ -114,12 +119,8 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-8">
-      <div className="md:col-span-3">
-        <Card className="h-full">
-            {content}
-        </Card>
-      </div>
-    </div>
+    <Card className="h-full">
+        {content}
+    </Card>
   );
 }

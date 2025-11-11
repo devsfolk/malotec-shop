@@ -9,10 +9,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useCart } from "@/hooks/use-cart";
-import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { ShoppingBag } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -37,6 +37,8 @@ export function CheckoutForm() {
   });
 
   useEffect(() => {
+    // This form is now only shown on the cart page. If the cart becomes empty
+    // while the user is on this page, we'll push them to the homepage.
     if (itemCount === 0) {
       router.push('/');
     }
@@ -74,11 +76,22 @@ export function CheckoutForm() {
   }
   
   if (itemCount === 0) {
-      return null;
+      return (
+         <Card>
+            <CardHeader>
+                <CardTitle>Your Cart is Empty</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="flex flex-col items-center justify-center text-center p-4">
+                    <ShoppingBag className="h-12 w-12 text-muted-foreground" />
+                    <p className="mt-4 text-muted-foreground">Add some products to your cart to proceed.</p>
+                </div>
+            </CardContent>
+        </Card>
+      );
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-8">
       <Card>
         <CardHeader>
           <CardTitle>Shipping Information</CardTitle>
@@ -142,42 +155,9 @@ export function CheckoutForm() {
             </form>
           </Form>
         </CardContent>
-      </Card>
-      
-      <div className="md:col-span-1">
-        <Card className="sticky top-20">
-          <CardHeader>
-            <CardTitle>Your Order</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <ul className="space-y-2">
-                {state.items.map(({product, quantity}) => (
-                    <li key={product.id} className="flex justify-between items-center text-sm">
-                        <span>{quantity} x {product.name}</span>
-                        <span className="font-medium">Rs {(product.price * quantity).toLocaleString()}</span>
-                    </li>
-                ))}
-            </ul>
-            <Separator/>
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>Rs {totalPrice.toLocaleString()}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Shipping</span>
-              <span className="text-primary">Free</span>
-            </div>
-            <Separator />
-            <div className="flex justify-between font-bold text-lg">
-              <span>Total</span>
-              <span>Rs {totalPrice.toLocaleString()}</span>
-            </div>
-          </CardContent>
-           <CardFooter>
+         <CardFooter>
             <p className="text-xs text-muted-foreground">You will confirm the order on WhatsApp. Payment is cash on delivery.</p>
-           </CardFooter>
-        </Card>
-      </div>
-    </div>
+         </CardFooter>
+      </Card>
   );
 }
