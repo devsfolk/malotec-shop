@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -9,22 +8,24 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { SheetClose } from "@/components/ui/sheet";
-import { useRouter } from "next/navigation";
 
+type CartViewProps = {
+  inSheet?: boolean;
+  onShowCheckout?: () => void;
+};
 
-export function CartView({ inSheet = false }: { inSheet?: boolean }) {
+export function CartView({ inSheet = false, onShowCheckout }: CartViewProps) {
   const { state, updateQuantity, removeItem, itemCount, totalPrice } = useCart();
-  const router = useRouter();
-
+  
   if (itemCount === 0) {
     const startShoppingButton = (
-        <Button asChild className="mt-6">
-            <Link href="/">Start Shopping</Link>
-        </Button>
+      <Button asChild className="mt-6">
+        <Link href="/">Start Shopping</Link>
+      </Button>
     );
 
     return (
-      <div className="flex flex-col items-center justify-center h-[50vh] text-center p-4">
+      <div className="flex flex-col items-center justify-center h-full text-center p-4">
         <ShoppingBag className="h-16 w-16 text-muted-foreground" />
         <h2 className="mt-6 text-2xl font-semibold">Your cart is empty</h2>
         <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
@@ -33,16 +34,10 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
     );
   }
 
-  const handleCheckoutClick = () => {
-    if (inSheet) {
-      router.push('/cart');
-    }
-  }
-
   const checkoutButton = (
-    <Button asChild={!inSheet} onClick={handleCheckoutClick} className="w-full" size="lg">
-      {inSheet ? <Link href="/cart">Proceed to Checkout</Link> : <span>Confirm Order</span>}
-    </Button>
+      <Button onClick={onShowCheckout} className="w-full" size="lg">
+        Proceed to Checkout
+      </Button>
   );
   
   const content = (
@@ -113,10 +108,12 @@ export function CartView({ inSheet = false }: { inSheet?: boolean }) {
                         <span>Rs {totalPrice.toLocaleString()}</span>
                     </div>
                 </div>
-                {inSheet ? (
-                  <SheetClose asChild>{checkoutButton}</SheetClose>
-                ) : (
+                 {onShowCheckout ? (
                   checkoutButton
+                ) : (
+                  <Button asChild className="w-full" size="lg">
+                    <Link href="/cart">Proceed to Checkout</Link>
+                  </Button>
                 )}
             </CardFooter>
       </div>

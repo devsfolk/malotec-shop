@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { Search, ShoppingBag } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -13,15 +14,27 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetClose,
 } from "@/components/ui/sheet";
 import { CartView } from './cart-view';
+import { CheckoutForm } from './checkout-form';
 
 export function StoreHeader() {
   const { itemCount } = useCart();
   const pathname = usePathname();
+  const [sheetView, setSheetView] = useState<'cart' | 'checkout'>('cart');
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   if (pathname.startsWith('/dmalo')) {
     return null;
+  }
+
+  const handleSheetOpenChange = (open: boolean) => {
+    setIsSheetOpen(open);
+    // Reset to cart view when sheet is closed
+    if (!open) {
+      setTimeout(() => setSheetView('cart'), 150);
+    }
   }
 
   return (
@@ -46,7 +59,7 @@ export function StoreHeader() {
               </div>
               <span className="text-sm font-medium text-muted-foreground hidden sm:inline">Operational</span>
             </div>
-             <Sheet>
+             <Sheet open={isSheetOpen} onOpenChange={handleSheetOpenChange}>
               <SheetTrigger asChild>
                  <Button variant="ghost" size="icon" aria-label="Shopping Cart">
                     <div className="relative">
@@ -61,9 +74,13 @@ export function StoreHeader() {
               </SheetTrigger>
               <SheetContent className="w-full flex flex-col sm:max-w-lg p-0">
                  <SheetHeader>
-                    <SheetTitle>Your Cart</SheetTitle>
+                    <SheetTitle>{sheetView === 'cart' ? 'Your Cart' : 'Checkout'}</SheetTitle>
                 </SheetHeader>
-                <CartView inSheet={true} />
+                {sheetView === 'cart' ? (
+                  <CartView inSheet={true} onShowCheckout={() => setSheetView('checkout')} />
+                ) : (
+                  <CheckoutForm onBackToCart={() => setSheetView('cart')} />
+                )}
               </SheetContent>
             </Sheet>
           </nav>
