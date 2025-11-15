@@ -14,7 +14,7 @@ import AdminCategoriesPage from './categories/page';
 import EditProductPage from './products/[id]/page';
 import EditCategoryPage from './categories/[id]/page';
 
-type View = 
+export type View = 
   | { name: 'dashboard' }
   | { name: 'products'; id?: string }
   | { name: 'categories'; id?: string };
@@ -47,7 +47,7 @@ export default function DashboardLayout() {
   const renderView = () => {
     switch (view.name) {
       case 'dashboard':
-        return <DashboardPage />;
+        return <DashboardPage onNavigate={handleNavClick} />;
       case 'products':
         if (view.id) {
           return <EditProductPage params={{ id: view.id }} onBack={() => handleNavClick('products')} />;
@@ -59,7 +59,7 @@ export default function DashboardLayout() {
         }
         return <AdminCategoriesPage onEdit={(id) => handleEditClick('categories', id)} onAdd={() => handleEditClick('categories', 'new')} />;
       default:
-        return <DashboardPage />;
+        return <DashboardPage onNavigate={handleNavClick} />;
     }
   }
   

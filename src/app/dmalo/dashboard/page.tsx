@@ -1,9 +1,13 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { getAllProducts, getCategories } from "@/lib/mock-data";
 
-export default function DashboardPage() {
+type DashboardPageProps = {
+    onNavigate: (view: 'products' | 'categories') => void;
+};
+
+
+export default function DashboardPage({ onNavigate }: DashboardPageProps) {
     const products = getAllProducts();
     const categories = getCategories(null);
 
@@ -29,8 +33,8 @@ export default function DashboardPage() {
                     <CardDescription>Products</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button size="sm" asChild>
-                        <Link href="/dmalo/dashboard/products">Manage Products</Link>
+                    <Button size="sm" onClick={() => onNavigate('products')}>
+                        Manage Products
                     </Button>
                 </CardContent>
               </Card>
@@ -40,8 +44,8 @@ export default function DashboardPage() {
                     <CardDescription>Categories</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button size="sm" asChild>
-                        <Link href="/dmalo/dashboard/categories">Manage Categories</Link>
+                    <Button size="sm" onClick={() => onNavigate('categories')}>
+                        Manage Categories
                     </Button>
                 </CardContent>
               </Card>
