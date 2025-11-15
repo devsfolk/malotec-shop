@@ -69,17 +69,17 @@ export async function saveProduct(formData: FormData) {
         throw new Error(`Failed to write data: ${e.message}`);
     }
 
-    revalidatePath('/dmalo/dashboard/products', 'page');
+    revalidatePath('/dmalo/dashboard');
     revalidatePath('/', 'layout');
 }
 
 export async function deleteProduct(id: string) {
-    const index = products.findIndex(p => p.id === id);
+    const index = products.findIndex(p.id === id);
     if (index !== -1) {
         products.splice(index, 1);
         await writeData({ products, categories });
     }
-    revalidatePath('/dmalo/dashboard/products', 'page');
+    revalidatePath('/dmalo/dashboard');
     revalidatePath('/', 'layout');
 }
 
@@ -112,7 +112,7 @@ export async function saveCategory(formData: FormData) {
         throw new Error(`Failed to write data: ${e.message}`);
     }
     
-    revalidatePath('/dmalo/dashboard/categories', 'page');
+    revalidatePath('/dmalo/dashboard');
     revalidatePath('/', 'layout');
 }
 
@@ -127,6 +127,6 @@ export async function deleteCategory(id: string) {
         categories.splice(index, 1);
         await writeData({ products, categories });
     }
-    revalidatePath('/dmalo/dashboard/categories', 'page');
+    revalidatePath('/dmalo/dashboard');
     revalidatePath('/', 'layout');
 }

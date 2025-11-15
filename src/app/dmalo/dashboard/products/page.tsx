@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/componentsui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAllProducts } from "@/lib/mock-data";
 import { AdminProductList } from "@/components/admin/admin-product-list";
 import { PlusCircle } from "lucide-react";

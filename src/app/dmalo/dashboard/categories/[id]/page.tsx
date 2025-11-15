@@ -2,7 +2,6 @@
 import { getCategoryById, getAllCategories } from "@/lib/mock-data";
 import { AdminCategoryForm } from "@/components/admin/admin-category-form";
 import { notFound } from "next/navigation";
-import { revalidatePath } from 'next/cache';
 
 type EditCategoryPageProps = {
     params: { id: string };
@@ -13,7 +12,7 @@ export default function EditCategoryPage({ params, onBack }: EditCategoryPagePro
   const allCategories = getAllCategories();
   
   const handleSave = () => {
-    revalidatePath('/dmalo/dashboard');
+    // Revalidation is now handled in the server action
     onBack();
   }
 

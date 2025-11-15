@@ -2,7 +2,6 @@
 import { getProductById, getAllCategories } from "@/lib/mock-data";
 import { AdminProductForm } from "@/components/admin/admin-product-form";
 import { notFound } from "next/navigation";
-import { revalidatePath } from 'next/cache';
 
 type EditProductPageProps = {
     params: { id: string };
@@ -13,7 +12,7 @@ type EditProductPageProps = {
 export default function EditProductPage({ params, onBack }: EditProductPageProps) {
   
   const handleSave = () => {
-    revalidatePath('/dmalo/dashboard');
+    // Revalidation is now handled in the server action
     onBack();
   }
   
