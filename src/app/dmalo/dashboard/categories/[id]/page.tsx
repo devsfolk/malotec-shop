@@ -12,7 +12,7 @@ export default function EditCategoryPage({ params, onBack }: EditCategoryPagePro
   const allCategories = getAllCategories();
   
   const handleSave = () => {
-    // Revalidation is now handled in the server action
+    // Revalidation is handled in the server action
     onBack();
   }
 
@@ -23,6 +23,7 @@ export default function EditCategoryPage({ params, onBack }: EditCategoryPagePro
   const category = getCategoryById(params.id);
 
   if (!category) {
+    // This case will be handled by the layout's view rendering
     return <p>Category not found.</p>;
   }
 

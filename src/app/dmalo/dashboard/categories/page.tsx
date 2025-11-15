@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { categories as allCategories } from "@/lib/mock-data";
+import { getAllCategories } from "@/lib/mock-data";
 import { AdminCategoryList } from "@/components/admin/admin-category-list";
 import { PlusCircle } from "lucide-react";
 
@@ -12,6 +12,7 @@ type AdminCategoriesPageProps = {
 
 
 export default function AdminCategoriesPage({ onEdit, onAdd }: AdminCategoriesPageProps) {
+  const allCategories = getAllCategories();
 
   return (
     <Card>

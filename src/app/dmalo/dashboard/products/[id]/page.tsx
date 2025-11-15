@@ -12,7 +12,7 @@ type EditProductPageProps = {
 export default function EditProductPage({ params, onBack }: EditProductPageProps) {
   
   const handleSave = () => {
-    // Revalidation is now handled in the server action
+    // Revalidation is handled in the server action
     onBack();
   }
   
@@ -24,6 +24,7 @@ export default function EditProductPage({ params, onBack }: EditProductPageProps
   const categories = getAllCategories();
 
   if (!product) {
+    // This case will be handled by the layout's view rendering
     return <p>Product not found.</p>;
   }
 

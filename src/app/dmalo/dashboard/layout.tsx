@@ -2,8 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from "next/link";
-import { CircleUser, Home, LayoutGrid, LogOut, Menu, Package } from "lucide-react";
+import { CircleUser, Home, LayoutGrid, LogOut, Menu, Package, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { logout } from "@/lib/actions";
@@ -17,8 +16,8 @@ import EditCategoryPage from './categories/[id]/page';
 
 type View = 
   | { name: 'dashboard' }
-  | { name: 'products'; id?: string | 'new' }
-  | { name: 'categories'; id?: string | 'new' };
+  | { name: 'products'; id?: string }
+  | { name: 'categories'; id?: string };
 
 
 const links = [
@@ -31,14 +30,20 @@ const links = [
 export default function DashboardLayout() {
   const [view, setView] = useState<View>({ name: 'dashboard' });
 
-  const handleNavClick = (newView: View['name']) => {
-    setView({ name: newView });
+  const handleNavClick = (newViewName: View['name']) => {
+    setView({ name: newViewName });
+  }
+  
+  const handleEditClick = (viewName: 'products' | 'categories', id: string) => {
+    setView({ name: viewName, id });
   }
 
-  const handleEditClick = (name: 'products' | 'categories', id: string) => {
-    setView({ name, id });
+  const handleBackClick = () => {
+    if ('id' in view) {
+      handleNavClick(view.name);
+    }
   }
-
+  
   const renderView = () => {
     switch (view.name) {
       case 'dashboard':
@@ -114,8 +119,8 @@ export default function DashboardLayout() {
 
           <div className="w-full flex-1">
             {isFormView && (
-                 <Button variant="outline" size="sm" onClick={() => handleNavClick(view.name)} className="h-8">
-                    <Home className="mr-2 h-4 w-4" /> Back to {view.name}
+                 <Button variant="outline" size="sm" onClick={handleBackClick} className="h-8">
+                    <ArrowLeft className="mr-2 h-4 w-4" /> Back to {view.name}
                 </Button>
             )}
            </div>
