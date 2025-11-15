@@ -1,3 +1,4 @@
+
 'use client';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,9 +26,10 @@ const formSchema = z.object({
 type AdminProductFormProps = {
     product?: Product;
     categories: Category[];
+    onSave: () => void;
 }
 
-export function AdminProductForm({ product, categories }: AdminProductFormProps) {
+export function AdminProductForm({ product, categories, onSave }: AdminProductFormProps) {
     const { toast } = useToast();
     const router = useRouter();
 
@@ -64,9 +66,7 @@ export function AdminProductForm({ product, categories }: AdminProductFormProps)
                 title: `Product ${product ? 'Updated' : 'Created'}`,
                 description: `The product has been successfully ${product ? 'updated' : 'created'}.`,
             });
-            // Use router for smoother navigation without full page reload.
-            router.push('/dmalo/dashboard/products');
-            router.refresh(); // This tells Next.js to refetch the data for the page.
+            onSave();
         } catch (e: any) {
              toast({
                 variant: 'destructive',

@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -7,7 +8,6 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import type { Category } from "@/lib/types";
 import { Button } from "../ui/button";
-import Link from "next/link";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,9 +24,10 @@ import { useToast } from "@/hooks/use-toast";
 
 type AdminCategoryListProps = {
     categories: Category[];
+    onEdit: (id: string) => void;
 }
 
-export function AdminCategoryList({ categories: initialCategories }: AdminCategoryListProps) {
+export function AdminCategoryList({ categories: initialCategories, onEdit }: AdminCategoryListProps) {
     const { toast } = useToast();
     const [categories, setCategories] = useState(initialCategories);
     
@@ -101,9 +102,7 @@ export function AdminCategoryList({ categories: initialCategories }: AdminCatego
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                    <DropdownMenuItem asChild>
-                                        <Link href={`/dmalo/dashboard/categories/${category.id}`}>Edit</Link>
-                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => onEdit(category.id)}>Edit</DropdownMenuItem>
                                     <AlertDialogTrigger asChild>
                                         <DropdownMenuItem className="text-destructive" onSelect={(e) => e.preventDefault()}>
                                             <Trash2 className="mr-2 h-4 w-4" />

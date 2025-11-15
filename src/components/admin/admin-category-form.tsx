@@ -1,3 +1,4 @@
+
 'use client';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,9 +23,10 @@ const formSchema = z.object({
 type AdminCategoryFormProps = {
     category?: Category;
     categories: Category[];
+    onSave: () => void;
 }
 
-export function AdminCategoryForm({ category, categories }: AdminCategoryFormProps) {
+export function AdminCategoryForm({ category, categories, onSave }: AdminCategoryFormProps) {
     const { toast } = useToast();
     const router = useRouter();
 
@@ -57,8 +59,7 @@ export function AdminCategoryForm({ category, categories }: AdminCategoryFormPro
                 title: `Category ${category ? 'Updated' : 'Created'}`,
                 description: `The category has been successfully ${category ? 'updated' : 'created'}.`,
             });
-            router.push('/dmalo/dashboard/categories');
-            router.refresh(); // This tells Next.js to refetch the data for the page.
+            onSave();
         } catch (e: any) {
              toast({
                 variant: 'destructive',

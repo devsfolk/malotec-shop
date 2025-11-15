@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -6,7 +7,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { Button } from "../ui/button";
-import Link from "next/link";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,14 +24,16 @@ import { useToast } from "@/hooks/use-toast";
 
 type AdminProductListProps = {
     products: Product[];
+    onEdit: (id: string) => void;
 }
 
-export function AdminProductList({ products: initialProducts }: AdminProductListProps) {
+export function AdminProductList({ products: initialProducts, onEdit }: AdminProductListProps) {
     const { toast } = useToast();
     const [products, setProducts] = useState(initialProducts);
 
     const handleDelete = async (productId: string) => {
         // Optimistically update the UI
+        const currentProducts = products;
         setProducts(products.filter(p => p.id !== productId));
 
         try {
@@ -42,7 +44,7 @@ export function AdminProductList({ products: initialProducts }: AdminProductList
             })
         } catch (error) {
             // Revert UI change on error
-            setProducts(initialProducts);
+            setProducts(currentProducts);
             toast({
                 variant: "destructive",
                 title: "Error",
@@ -93,9 +95,7 @@ export function AdminProductList({ products: initialProducts }: AdminProductList
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                    <DropdownMenuItem asChild>
-                                        <Link href={`/dmalo/dashboard/products/${product.id}`}>Edit</Link>
-                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => onEdit(product.id)}>Edit</DropdownMenuItem>
                                     <AlertDialogTrigger asChild>
                                         <DropdownMenuItem className="text-destructive" onSelect={(e) => e.preventDefault()}>
                                             <Trash2 className="mr-2 h-4 w-4" />

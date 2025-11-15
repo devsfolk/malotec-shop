@@ -1,12 +1,17 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { categories as allCategories } from "@/lib/mock-data";
 import { AdminCategoryList } from "@/components/admin/admin-category-list";
-import Link from "next/link";
 import { PlusCircle } from "lucide-react";
 
+type AdminCategoriesPageProps = {
+    onEdit: (id: string) => void;
+    onAdd: () => void;
+};
 
-export default function AdminCategoriesPage() {
+
+export default function AdminCategoriesPage({ onEdit, onAdd }: AdminCategoriesPageProps) {
 
   return (
     <Card>
@@ -18,16 +23,14 @@ export default function AdminCategoriesPage() {
                 Manage your categories and subcategories.
                 </CardDescription>
             </div>
-            <Button asChild>
-                <Link href="/dmalo/dashboard/categories/new">
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add Category
-                </Link>
+            <Button onClick={onAdd}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add Category
             </Button>
         </div>
       </CardHeader>
       <CardContent>
-        <AdminCategoryList categories={allCategories} />
+        <AdminCategoryList categories={allCategories} onEdit={onEdit} />
       </CardContent>
     </Card>
   );

@@ -1,11 +1,17 @@
+
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/componentsui/card";
 import { getAllProducts } from "@/lib/mock-data";
 import { AdminProductList } from "@/components/admin/admin-product-list";
-import Link from "next/link";
 import { PlusCircle } from "lucide-react";
 
-export default function AdminProductsPage() {
+type AdminProductsPageProps = {
+    onEdit: (id: string) => void;
+    onAdd: () => void;
+};
+
+
+export default function AdminProductsPage({ onEdit, onAdd }: AdminProductsPageProps) {
     const products = getAllProducts();
     
   return (
@@ -18,16 +24,14 @@ export default function AdminProductsPage() {
                 Manage your products here. Add, edit, or remove them.
                 </CardDescription>
             </div>
-            <Button asChild>
-                <Link href="/dmalo/dashboard/products/new">
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add Product
-                </Link>
+            <Button onClick={onAdd}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add Product
             </Button>
         </div>
       </CardHeader>
       <CardContent>
-        <AdminProductList products={products} />
+        <AdminProductList products={products} onEdit={onEdit} />
       </CardContent>
     </Card>
   );
